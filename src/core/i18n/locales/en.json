@@ -1,0 +1,207 @@
+{
+  "home": {
+    "title": "Film Rolls",
+    "subtitle_one": "{{count}} roll",
+    "subtitle_other": "{{count}} rolls",
+    "newRoll": "New Roll",
+    "loading": "Loading rolls...",
+    "empty": {
+      "icon": "📷",
+      "title": "No Film Rolls Yet",
+      "description": "Start documenting your analog photography journey by creating your first film roll.",
+      "button": "Create Your First Roll"
+    },
+    "card": {
+      "iso": "ISO {{iso}}",
+      "photo_one": "{{count}} photo",
+      "photo_other": "{{count}} photos",
+      "exposures": "Exposures:",
+      "loaded": "Loaded:",
+      "location": "Location:",
+      "aperture": "Aperture:",
+      "shutter": "Shutter:",
+      "created": "Created {{date}}"
+    }
+  },
+  "createRoll": {
+    "title": "Create Film Roll",
+    "subtitle": "Add a new film roll to your collection",
+    "form": {
+      "filmBrand": {
+        "label": "Film Brand *",
+        "placeholder": "e.g., Kodak, Fujifilm, Ilford",
+        "error": "Film brand is required"
+      },
+      "filmModel": {
+        "label": "Film Model *",
+        "placeholder": "e.g., Portra 400, Ektar 100",
+        "error": "Film model is required"
+      },
+      "iso": {
+        "label": "ISO *",
+        "placeholder": "e.g., 100, 200, 400, 800",
+        "error": "ISO must be a positive number"
+      },
+      "totalExposures": {
+        "label": "Total Exposures *",
+        "placeholder": "e.g., 24, 36",
+        "error": "Total exposures must be a positive number"
+      },
+      "aperture": {
+        "label": "Aperture",
+        "placeholder": "e.g., f/2.8, f/5.6"
+      },
+      "shutterSpeed": {
+        "label": "Shutter Speed",
+        "placeholder": "e.g., 1/125, 1/500"
+      },
+      "location": {
+        "label": "Location",
+        "placeholder": "e.g., New York City"
+      },
+      "dateLoaded": {
+        "label": "Date Loaded",
+        "placeholder": "e.g., 2026-03-06 or March 6, 2026"
+      },
+      "note": {
+        "label": "Note",
+        "placeholder": "Add any notes about this roll"
+      }
+    },
+    "buttons": {
+      "create": "Create Roll",
+      "cancel": "Cancel"
+    },
+    "alerts": {
+      "success": {
+        "title": "Success",
+        "message": "Film roll created successfully!"
+      },
+      "error": {
+        "title": "Error",
+        "message": "Failed to create roll"
+      }
+    }
+  },
+  "rollDetail": {
+    "loading": "Loading...",
+    "notFound": "Roll not found",
+    "goBack": "Go Back",
+    "sections": {
+      "rollInfo": "Roll Information",
+      "photos": "Photos ({{count}})"
+    },
+    "info": {
+      "filmBrand": "Film Brand:",
+      "filmModel": "Film Model:",
+      "iso": "ISO:",
+      "totalExposures": "Total Exposures:",
+      "photosImported": "Photos Imported:"
+    },
+    "photos": {
+      "empty": "No photos yet. Tap \"Import Photos\" to add photos from your gallery.",
+      "importButton": "Import Photos",
+      "deleteButton": "Delete Roll"
+    },
+    "alerts": {
+      "deleteRoll": {
+        "title": "Delete Roll",
+        "message": "Are you sure you want to delete this roll and all its photos?",
+        "cancel": "Cancel",
+        "delete": "Delete"
+      },
+      "deletePhoto": {
+        "title": "Delete Photo",
+        "message": "Are you sure you want to delete this photo?",
+        "cancel": "Cancel",
+        "delete": "Delete"
+      },
+      "permissionRequired": {
+        "title": "Permission Required",
+        "message": "Please grant permission to access your photo library to import photos."
+      },
+      "importSuccess": {
+        "title": "Success",
+        "message_one": "{{count}} photo imported successfully!",
+        "message_other": "{{count}} photos imported successfully!"
+      },
+      "importComplete": {
+        "title": "Import Complete",
+        "message": "{{imported}} photo(s) imported successfully!\n{{duplicates}} duplicate(s) skipped."
+      },
+      "noNewPhotos": {
+        "title": "No New Photos",
+        "message_one": "The photo was already in this roll.",
+        "message_other": "All {{count}} photos were already in this roll."
+      }
+    }
+  },
+  "rollCatalog": {
+    "title": "Film Catalog",
+    "subtitle_one": "{{count}} film available",
+    "subtitle_other": "{{count}} films available",
+    "search": {
+      "placeholder": "Search films..."
+    },
+    "card": {
+      "iso": "ISO {{iso}}",
+      "grain": "{{grain}} grain",
+      "types": {
+        "color_negative": "Color Negative",
+        "color_slide": "Color Slide",
+        "black_white": "Black & White",
+        "color_cinema": "Color Cinema"
+      }
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "sections": {
+      "about": {
+        "title": "About",
+        "appName": "App Name",
+        "version": "Version"
+      },
+      "appearance": {
+        "title": "Appearance",
+        "theme": "Theme",
+        "themeOptions": {
+          "light": "Light",
+          "dark": "Dark",
+          "auto": "Auto (System)"
+        }
+      },
+      "language": {
+        "title": "Language",
+        "current": "Current Language"
+      },
+      "data": {
+        "title": "Data",
+        "comingSoon": "Export and import features coming soon"
+      },
+      "development": {
+        "title": "Development",
+        "description": "Add 3-4 sample photos to rolls that don't have any photos yet"
+      }
+    }
+  },
+  "common": {
+    "buttons": {
+      "ok": "OK",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "save": "Save",
+      "back": "Back",
+      "continue": "Continue"
+    },
+    "errors": {
+      "generic": "Something went wrong",
+      "network": "Network error. Please try again.",
+      "notFound": "Not found"
+    },
+    "validation": {
+      "required": "This field is required",
+      "invalidFormat": "Invalid format"
+    }
+  }
+}

@@ -1,12 +1,19 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { useColorScheme } from 'react-native';
-import { Theme, ThemeMode } from './theme.types';
-import { getTheme } from './themes';
-import { saveThemePreference, getThemePreference } from './theme.storage';
+import React, {
+    createContext,
+    ReactNode,
+    useContext,
+    useEffect,
+    useState
+} from "react";
+import { useColorScheme } from "react-native";
+import { getThemePreference, saveThemePreference } from "./theme.storage";
+import { Theme, ThemeMode } from "./theme.types";
+import { getTheme } from "./themes";
 
-const ERROR_THEME_LOAD = 'Failed to load theme preference';
-const ERROR_THEME_SAVE = 'Failed to save theme preference';
-const ERROR_USE_THEME_OUTSIDE_PROVIDER = 'useTheme must be used within a ThemeProvider';
+const ERROR_THEME_LOAD = "Failed to load theme preference";
+const ERROR_THEME_SAVE = "Failed to save theme preference";
+const ERROR_USE_THEME_OUTSIDE_PROVIDER =
+  "useTheme must be used within a ThemeProvider";
 
 export interface ThemeContextValue {
   theme: Theme;
@@ -75,7 +82,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     themeMode,
     isDark,
     setThemeMode,
-    toggleTheme,
+    toggleTheme
   };
 
   if (isLoading) {
@@ -91,10 +98,10 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
 
 export const useTheme = (): ThemeContextValue => {
   const context = useContext(ThemeContext);
-  
+
   if (context === undefined) {
     throw new Error(ERROR_USE_THEME_OUTSIDE_PROVIDER);
   }
-  
+
   return context;
 };

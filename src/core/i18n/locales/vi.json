@@ -1,0 +1,207 @@
+{
+  "home": {
+    "title": "Cuộn Phim",
+    "subtitle_one": "{{count}} cuộn",
+    "subtitle_other": "{{count}} cuộn",
+    "newRoll": "Cuộn Mới",
+    "loading": "Đang tải cuộn phim...",
+    "empty": {
+      "icon": "📷",
+      "title": "Chưa Có Cuộn Phim",
+      "description": "Bắt đầu ghi lại hành trình nhiếp ảnh analog của bạn bằng cách tạo cuộn phim đầu tiên.",
+      "button": "Tạo Cuộn Đầu Tiên"
+    },
+    "card": {
+      "iso": "ISO {{iso}}",
+      "photo_one": "{{count}} ảnh",
+      "photo_other": "{{count}} ảnh",
+      "exposures": "Số ảnh:",
+      "loaded": "Ngày lắp:",
+      "location": "Địa điểm:",
+      "aperture": "Khẩu độ:",
+      "shutter": "Tốc độ:",
+      "created": "Tạo lúc {{date}}"
+    }
+  },
+  "createRoll": {
+    "title": "Tạo Cuộn Phim",
+    "subtitle": "Thêm cuộn phim mới vào bộ sưu tập",
+    "form": {
+      "filmBrand": {
+        "label": "Thương Hiệu *",
+        "placeholder": "vd: Kodak, Fujifilm, Ilford",
+        "error": "Thương hiệu là bắt buộc"
+      },
+      "filmModel": {
+        "label": "Loại Phim *",
+        "placeholder": "vd: Portra 400, Ektar 100",
+        "error": "Loại phim là bắt buộc"
+      },
+      "iso": {
+        "label": "ISO *",
+        "placeholder": "vd: 100, 200, 400, 800",
+        "error": "ISO phải là số dương"
+      },
+      "totalExposures": {
+        "label": "Tổng Số Ảnh *",
+        "placeholder": "vd: 24, 36",
+        "error": "Tổng số ảnh phải là số dương"
+      },
+      "aperture": {
+        "label": "Khẩu Độ",
+        "placeholder": "vd: f/2.8, f/5.6"
+      },
+      "shutterSpeed": {
+        "label": "Tốc Độ Màn Trập",
+        "placeholder": "vd: 1/125, 1/500"
+      },
+      "location": {
+        "label": "Địa Điểm",
+        "placeholder": "vd: Hà Nội"
+      },
+      "dateLoaded": {
+        "label": "Ngày Lắp Phim",
+        "placeholder": "vd: 2026-03-06 hoặc 6 tháng 3, 2026"
+      },
+      "note": {
+        "label": "Ghi Chú",
+        "placeholder": "Thêm ghi chú về cuộn phim này"
+      }
+    },
+    "buttons": {
+      "create": "Tạo Cuộn",
+      "cancel": "Hủy"
+    },
+    "alerts": {
+      "success": {
+        "title": "Thành Công",
+        "message": "Đã tạo cuộn phim thành công!"
+      },
+      "error": {
+        "title": "Lỗi",
+        "message": "Tạo cuộn phim thất bại"
+      }
+    }
+  },
+  "rollDetail": {
+    "loading": "Đang tải...",
+    "notFound": "Không tìm thấy cuộn phim",
+    "goBack": "Quay Lại",
+    "sections": {
+      "rollInfo": "Thông Tin Cuộn Phim",
+      "photos": "Ảnh ({{count}})"
+    },
+    "info": {
+      "filmBrand": "Thương hiệu:",
+      "filmModel": "Loại phim:",
+      "iso": "ISO:",
+      "totalExposures": "Tổng số ảnh:",
+      "photosImported": "Ảnh đã nhập:"
+    },
+    "photos": {
+      "empty": "Chưa có ảnh. Nhấn \"Nhập Ảnh\" để thêm ảnh từ thư viện.",
+      "importButton": "Nhập Ảnh",
+      "deleteButton": "Xóa Cuộn"
+    },
+    "alerts": {
+      "deleteRoll": {
+        "title": "Xóa Cuộn",
+        "message": "Bạn có chắc muốn xóa cuộn phim này và tất cả ảnh của nó?",
+        "cancel": "Hủy",
+        "delete": "Xóa"
+      },
+      "deletePhoto": {
+        "title": "Xóa Ảnh",
+        "message": "Bạn có chắc muốn xóa ảnh này?",
+        "cancel": "Hủy",
+        "delete": "Xóa"
+      },
+      "permissionRequired": {
+        "title": "Cần Quyền Truy Cập",
+        "message": "Vui lòng cấp quyền truy cập thư viện ảnh để nhập ảnh."
+      },
+      "importSuccess": {
+        "title": "Thành Công",
+        "message_one": "Đã nhập {{count}} ảnh thành công!",
+        "message_other": "Đã nhập {{count}} ảnh thành công!"
+      },
+      "importComplete": {
+        "title": "Hoàn Tất Nhập",
+        "message": "Đã nhập {{imported}} ảnh thành công!\n{{duplicates}} ảnh trùng đã bỏ qua."
+      },
+      "noNewPhotos": {
+        "title": "Không Có Ảnh Mới",
+        "message_one": "Ảnh đã có trong cuộn này.",
+        "message_other": "Tất cả {{count}} ảnh đã có trong cuộn này."
+      }
+    }
+  },
+  "rollCatalog": {
+    "title": "Danh Mục Phim",
+    "subtitle_one": "{{count}} loại phim",
+    "subtitle_other": "{{count}} loại phim",
+    "search": {
+      "placeholder": "Tìm kiếm phim..."
+    },
+    "card": {
+      "iso": "ISO {{iso}}",
+      "grain": "Hạt {{grain}}",
+      "types": {
+        "color_negative": "Phim Màu Âm Bản",
+        "color_slide": "Phim Màu Dương Bản",
+        "black_white": "Phim Đen Trắng",
+        "color_cinema": "Phim Điện Ảnh Màu"
+      }
+    }
+  },
+  "settings": {
+    "title": "Cài Đặt",
+    "sections": {
+      "about": {
+        "title": "Thông Tin",
+        "appName": "Tên Ứng Dụng",
+        "version": "Phiên Bản"
+      },
+      "appearance": {
+        "title": "Giao Diện",
+        "theme": "Chủ Đề",
+        "themeOptions": {
+          "light": "Sáng",
+          "dark": "Tối",
+          "auto": "Tự Động (Hệ Thống)"
+        }
+      },
+      "language": {
+        "title": "Ngôn Ngữ",
+        "current": "Ngôn Ngữ Hiện Tại"
+      },
+      "data": {
+        "title": "Dữ Liệu",
+        "comingSoon": "Tính năng xuất và nhập sẽ sớm có"
+      },
+      "development": {
+        "title": "Phát Triển",
+        "description": "Thêm 3-4 ảnh mẫu vào các cuộn chưa có ảnh"
+      }
+    }
+  },
+  "common": {
+    "buttons": {
+      "ok": "Đồng Ý",
+      "cancel": "Hủy",
+      "delete": "Xóa",
+      "save": "Lưu",
+      "back": "Quay Lại",
+      "continue": "Tiếp Tục"
+    },
+    "errors": {
+      "generic": "Có lỗi xảy ra",
+      "network": "Lỗi mạng. Vui lòng thử lại.",
+      "notFound": "Không tìm thấy"
+    },
+    "validation": {
+      "required": "Trường này là bắt buộc",
+      "invalidFormat": "Định dạng không hợp lệ"
+    }
+  }
+}

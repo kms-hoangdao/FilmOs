@@ -1,5 +1,9 @@
 export type {
-    Theme, ThemeBorderRadius, ThemeColors, ThemeShadow, ThemeSpacing,
+    Theme,
+    ThemeBorderRadius,
+    ThemeColors,
+    ThemeShadow,
+    ThemeSpacing,
     ThemeTypography
 } from "./theme.types";
 
@@ -11,9 +15,7 @@ export { ThemeProvider, useTheme } from "./ThemeContext";
 export type { ThemeContextValue } from "./ThemeContext";
 
 export {
-    saveThemePreference,
-    getThemePreference,
-    saveDarkModeEnabled,
-    getDarkModeEnabled
+    getDarkModeEnabled, getThemePreference,
+    saveDarkModeEnabled, saveThemePreference
 } from "./theme.storage";
 
