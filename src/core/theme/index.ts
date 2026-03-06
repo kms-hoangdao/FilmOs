@@ -19,3 +19,6 @@ export {
     saveDarkModeEnabled, saveThemePreference
 } from "./theme.storage";
 
+export { createThemedStyles } from "./utils/createThemedStyles";
+export { darken, lighten, rgba } from "./utils/colors";
+
