@@ -21,6 +21,9 @@ expo-env.d.ts
 # Metro
 .metro-health-check*
 
+# copilot
+.github
+
 # debug
 npm-debug.*
 yarn-debug.*
