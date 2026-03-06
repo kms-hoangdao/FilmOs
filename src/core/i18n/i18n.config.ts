@@ -6,7 +6,7 @@ import en from "./locales/en.json";
 import vi from "./locales/vi.json";
 
 const DEFAULT_LANGUAGE = "en";
-const COMPATIBILITY_JSON_VERSION = "v3";
+const COMPATIBILITY_JSON_VERSION = "v4";
 const TRANSLATION_NAMESPACE = "translation";
 
 export const AVAILABLE_LANGUAGES = {

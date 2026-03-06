@@ -251,7 +251,7 @@ export default function CreateRollScreen() {
                 <View
                   style={[
                     styles.errorContainer,
-                    { backgroundColor: theme.colors.errorBackground }
+                    { backgroundColor: theme.colors.surface }
                   ]}
                 >
                   <Text

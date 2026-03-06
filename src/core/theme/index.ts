@@ -15,10 +15,12 @@ export { ThemeProvider, useTheme } from "./ThemeContext";
 export type { ThemeContextValue } from "./ThemeContext";
 
 export {
-    getDarkModeEnabled, getThemePreference,
-    saveDarkModeEnabled, saveThemePreference
+    getDarkModeEnabled,
+    getThemePreference,
+    saveDarkModeEnabled,
+    saveThemePreference
 } from "./theme.storage";
 
-export { createThemedStyles } from "./utils/createThemedStyles";
 export { darken, lighten, rgba } from "./utils/colors";
+export { createThemedStyles } from "./utils/createThemedStyles";
 
