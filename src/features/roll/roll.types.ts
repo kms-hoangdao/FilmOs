@@ -13,8 +13,7 @@ export interface Photo {
 
 export interface Roll {
   id: string;
-  filmBrand: string;
-  filmModel: string;
+  name: string;
   iso: number;
   totalExposures: number;
   aperture: string | null;
@@ -31,8 +30,7 @@ export interface Roll {
  * Input type for creating a new roll
  */
 export interface CreateRollInput {
-  filmBrand: string;
-  filmModel: string;
+  name: string;
   iso: number;
   totalExposures: number;
   aperture?: string;
@@ -46,8 +44,7 @@ export interface CreateRollInput {
  * Input type for updating a roll
  */
 export interface UpdateRollInput {
-  filmBrand?: string;
-  filmModel?: string;
+  name?: string;
   iso?: number;
   totalExposures?: number;
   aperture?: string;

@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
   Alert,
+  Dimensions,
   Image,
   ScrollView,
   StyleSheet,
@@ -17,6 +18,10 @@ import { ScreenContainer } from "../../../components/ScreenContainer";
 import { useTheme } from "../../../core/theme";
 import { isPhotoDuplicate } from "../roll.repository";
 import { useRollStore } from "../roll.store";
+
+const { width } = Dimensions.get("window");
+const COLUMN_GAP = 8;
+const PHOTO_SIZE = (width - 32 - COLUMN_GAP * 2) / 3;
 
 /**
  * RollDetailScreen
@@ -213,157 +218,73 @@ export default function RollDetailScreen() {
 
   return (
     <ScreenContainer>
+      {/* Custom Header */}
+      <View style={[styles.header, { borderBottomColor: theme.colors.border }]}>
+        <TouchableOpacity
+          onPress={() => router.back()}
+          style={styles.headerButton}
+        >
+          <Text
+            style={[styles.headerButtonText, { color: theme.colors.primary }]}
+          >
+            ← {t("rollDetail.back")}
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={handleImportPhoto}
+          style={styles.headerButton}
+        >
+          <Text
+            style={[styles.headerButtonText, { color: theme.colors.primary }]}
+          >
+            + {t("rollDetail.add")}
+          </Text>
+        </TouchableOpacity>
+      </View>
+
       <ScrollView style={styles.scrollView}>
         <View style={styles.container}>
-          {/* Roll Details */}
-          <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
-              {t("rollDetail.sections.rollInfo")}
-            </Text>
+          {/* Roll Name */}
+          <Text style={[styles.rollName, { color: theme.colors.text }]}>
+            {selectedRoll.name}
+          </Text>
+
+          {/* Photos Grid - 3 columns */}
+          {photos.length === 0 ? (
             <View
               style={[
-                styles.card,
-                {
-                  backgroundColor: theme.colors.card,
-                  shadowColor: theme.colors.shadow
-                }
+                styles.emptyContainer,
+                { backgroundColor: theme.colors.card }
               ]}
             >
-              <View
+              <Text
                 style={[
-                  styles.infoRow,
-                  { borderBottomColor: theme.colors.border }
+                  styles.emptyText,
+                  { color: theme.colors.textSecondary }
                 ]}
               >
-                <Text
-                  style={[styles.label, { color: theme.colors.textSecondary }]}
-                >
-                  {t("rollDetail.info.filmBrand")}
-                </Text>
-                <Text style={[styles.value, { color: theme.colors.text }]}>
-                  {selectedRoll.filmBrand}
-                </Text>
-              </View>
-              <View
-                style={[
-                  styles.infoRow,
-                  { borderBottomColor: theme.colors.border }
-                ]}
-              >
-                <Text
-                  style={[styles.label, { color: theme.colors.textSecondary }]}
-                >
-                  {t("rollDetail.info.filmModel")}
-                </Text>
-                <Text style={[styles.value, { color: theme.colors.text }]}>
-                  {selectedRoll.filmModel}
-                </Text>
-              </View>
-              <View
-                style={[
-                  styles.infoRow,
-                  { borderBottomColor: theme.colors.border }
-                ]}
-              >
-                <Text
-                  style={[styles.label, { color: theme.colors.textSecondary }]}
-                >
-                  {t("rollDetail.info.iso")}
-                </Text>
-                <Text style={[styles.value, { color: theme.colors.text }]}>
-                  {selectedRoll.iso}
-                </Text>
-              </View>
-              <View
-                style={[
-                  styles.infoRow,
-                  { borderBottomColor: theme.colors.border }
-                ]}
-              >
-                <Text
-                  style={[styles.label, { color: theme.colors.textSecondary }]}
-                >
-                  {t("rollDetail.info.totalExposures")}
-                </Text>
-                <Text style={[styles.value, { color: theme.colors.text }]}>
-                  {selectedRoll.totalExposures}
-                </Text>
-              </View>
-              <View
-                style={[
-                  styles.infoRow,
-                  { borderBottomColor: theme.colors.border }
-                ]}
-              >
-                <Text
-                  style={[styles.label, { color: theme.colors.textSecondary }]}
-                >
-                  {t("rollDetail.info.photosImported")}
-                </Text>
-                <Text style={[styles.value, { color: theme.colors.text }]}>
-                  {photos.length} / {selectedRoll.totalExposures}
-                </Text>
-              </View>
-            </View>
-          </View>
-
-          {/* Photos Section */}
-          <View style={styles.section}>
-            <View style={styles.sectionHeader}>
-              <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
-                {t("rollDetail.sections.photos", { count: photos.length })}
+                {t("rollDetail.photos.empty")}
               </Text>
-              <Button
-                title={t("rollDetail.photos.importButton")}
-                onPress={handleImportPhoto}
-                style={styles.importButton}
-              />
             </View>
-            {photos.length === 0 ? (
-              <View
-                style={[
-                  styles.emptyContainer,
-                  { backgroundColor: theme.colors.card }
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.emptyText,
-                    { color: theme.colors.textSecondary }
-                  ]}
-                >
-                  {t("rollDetail.photos.empty")}
-                </Text>
-              </View>
-            ) : (
-              <View style={styles.photoGrid}>
-                {photos.map((photo) => (
-                  <View key={photo.id} style={styles.photoItem}>
-                    <Image
-                      source={{ uri: photo.imageUri }}
-                      style={styles.photoImage}
-                      resizeMode="cover"
-                    />
-                    <TouchableOpacity
-                      onPress={() => handleDeletePhoto(photo.id)}
-                      style={styles.photoDeleteButton}
-                    >
-                      <Text style={styles.photoDeleteText}>✕</Text>
-                    </TouchableOpacity>
-                  </View>
-                ))}
-              </View>
-            )}
-          </View>
-
-          {/* Actions */}
-          <View style={styles.actionsSection}>
-            <Button
-              title={t("rollDetail.photos.deleteButton")}
-              onPress={handleDeleteRoll}
-              style={[styles.actionButton, styles.deleteRollButton]}
-            />
-          </View>
+          ) : (
+            <View style={styles.photoGrid}>
+              {photos.map((photo) => (
+                <View key={photo.id} style={styles.photoItem}>
+                  <Image
+                    source={{ uri: photo.imageUri }}
+                    style={styles.photoImage}
+                    resizeMode="cover"
+                  />
+                  <TouchableOpacity
+                    onPress={() => handleDeletePhoto(photo.id)}
+                    style={styles.photoDeleteButton}
+                  >
+                    <Text style={styles.photoDeleteText}>✕</Text>
+                  </TouchableOpacity>
+                </View>
+              ))}
+            </View>
+          )}
         </View>
       </ScrollView>
     </ScreenContainer>
@@ -383,57 +304,40 @@ const styles = StyleSheet.create({
     alignItems: "center",
     padding: 16
   },
-  section: {
-    marginBottom: 24
-  },
-  sectionHeader: {
+  header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 12
-  },
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: "600"
-  },
-  importButton: {
-    paddingVertical: 8,
-    paddingHorizontal: 16
-  },
-  card: {
-    borderRadius: 12,
-    padding: 16,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3
-  },
-  infoRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingVertical: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
     borderBottomWidth: 1
   },
-  label: {
-    fontSize: 16,
-    fontWeight: "500"
+  headerButton: {
+    padding: 8
   },
-  value: {
+  headerButtonText: {
     fontSize: 16,
     fontWeight: "600"
+  },
+  rollName: {
+    fontSize: 28,
+    fontWeight: "700",
+    marginBottom: 24,
+    marginTop: 8
   },
   photoGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 12
+    gap: COLUMN_GAP
   },
   photoItem: {
-    width: "48%",
-    aspectRatio: 1,
+    width: PHOTO_SIZE,
+    height: PHOTO_SIZE,
     position: "relative",
-    borderRadius: 12,
+    borderRadius: 8,
     overflow: "hidden",
-    backgroundColor: "#F2F2F7"
+    backgroundColor: "#F2F2F7",
+    marginBottom: COLUMN_GAP
   },
   photoImage: {
     width: "100%",
@@ -441,18 +345,18 @@ const styles = StyleSheet.create({
   },
   photoDeleteButton: {
     position: "absolute",
-    top: 8,
-    right: 8,
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    top: 6,
+    right: 6,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
     backgroundColor: "rgba(255, 59, 48, 0.9)",
     alignItems: "center",
     justifyContent: "center"
   },
   photoDeleteText: {
     color: "#FFF",
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: "700"
   },
   emptyContainer: {
@@ -467,15 +371,5 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: 16,
     textAlign: "center"
-  },
-  actionsSection: {
-    marginTop: 8,
-    marginBottom: 32
-  },
-  actionButton: {
-    marginBottom: 12
-  },
-  deleteRollButton: {
-    backgroundColor: "#FF3B30"
   }
 });

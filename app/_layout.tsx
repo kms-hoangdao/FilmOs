@@ -2,7 +2,25 @@ import { Stack } from "expo-router";
 import { useEffect } from "react";
 import { runMigrations } from "../src/core/database/migrations";
 import "../src/core/i18n/i18n.config";
-import { ThemeProvider } from "../src/core/theme";
+import { ThemeProvider, useTheme } from "../src/core/theme";
+
+function RootStack() {
+  const { theme } = useTheme();
+
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: theme.colors.background }
+      }}
+    >
+      <Stack.Screen name="index" />
+      <Stack.Screen name="create-roll" />
+      <Stack.Screen name="roll/[id]" />
+      <Stack.Screen name="settings" />
+    </Stack>
+  );
+}
 
 export default function RootLayout() {
   useEffect(() => {
@@ -12,12 +30,7 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider>
-      <Stack>
-        <Stack.Screen name="index" options={{ title: "Roll List" }} />
-        <Stack.Screen name="create-roll" options={{ title: "Create Roll" }} />
-        <Stack.Screen name="roll/[id]" options={{ title: "Roll Detail" }} />
-        <Stack.Screen name="settings" options={{ title: "Settings" }} />
-      </Stack>
+      <RootStack />
     </ThemeProvider>
   );
 }

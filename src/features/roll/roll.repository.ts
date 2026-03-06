@@ -1,10 +1,10 @@
 import { db } from "@/src/core/database/database";
 import uuid from "react-native-uuid";
 import type {
-  CreateRollInput,
-  Photo,
-  Roll,
-  UpdateRollInput
+    CreateRollInput,
+    Photo,
+    Roll,
+    UpdateRollInput
 } from "./roll.types";
 
 /**
@@ -20,8 +20,7 @@ export const createRoll = (input: CreateRollInput): Roll => {
   const now = new Date().toISOString();
   const roll: Roll = {
     id: String(uuid.v4()),
-    filmBrand: input.filmBrand,
-    filmModel: input.filmModel,
+    name: input.name,
     iso: input.iso,
     totalExposures: input.totalExposures,
     aperture: input.aperture || null,
@@ -34,12 +33,11 @@ export const createRoll = (input: CreateRollInput): Roll => {
   };
 
   db.runSync(
-    `INSERT INTO rolls (id, film_brand, film_model, iso, total_exposures, aperture, shutter_speed, location, date_loaded, note, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO rolls (id, name, iso, total_exposures, aperture, shutter_speed, location, date_loaded, note, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       roll.id,
-      roll.filmBrand,
-      roll.filmModel,
+      roll.name,
       roll.iso,
       roll.totalExposures,
       roll.aperture,
@@ -105,11 +103,10 @@ export const updateRoll = (id: string, input: UpdateRollInput): Roll | null => {
 
   db.runSync(
     `UPDATE rolls 
-     SET film_brand = ?, film_model = ?, iso = ?, total_exposures = ?, aperture = ?, shutter_speed = ?, location = ?, date_loaded = ?, note = ?, updated_at = ?
+     SET name = ?, iso = ?, total_exposures = ?, aperture = ?, shutter_speed = ?, location = ?, date_loaded = ?, note = ?, updated_at = ?
      WHERE id = ?`,
     [
-      updatedRoll.filmBrand,
-      updatedRoll.filmModel,
+      updatedRoll.name,
       updatedRoll.iso,
       updatedRoll.totalExposures,
       updatedRoll.aperture,
@@ -131,8 +128,7 @@ export const updateRoll = (id: string, input: UpdateRollInput): Roll | null => {
  */
 const mapRowToRoll = (row: any): Roll => ({
   id: row.id,
-  filmBrand: row.film_brand,
-  filmModel: row.film_model,
+  name: row.name,
   iso: row.iso,
   totalExposures: row.total_exposures,
   aperture: row.aperture,

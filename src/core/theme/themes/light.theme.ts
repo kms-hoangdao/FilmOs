@@ -5,27 +5,35 @@ export const lightTheme: Theme = {
   isDark: false,
 
   colors: {
-    background: "#F2F2F7",
+    background: "#F5F1E8", // film paper
     surface: "#FFFFFF",
-    card: "#FFFFFF",
-    text: "#000000",
-    textSecondary: "#8E8E93",
-    textTertiary: "#3C3C43",
-    primary: "#007AFF",
-    secondary: "#8E8E93",
-    accent: "#007AFF",
-    border: "#D1D1D6",
-    borderLight: "#E5E5EA",
+    card: "#FBF8F2",
+
+    text: "#2E2A25",
+    textSecondary: "#6E6458",
+    textTertiary: "#9C9286",
+
+    primary: "#B85C38", // burnt orange
+    secondary: "#7A8C6D", // olive
+
+    accent: "#C2A878", // gold beige
+
+    border: "#D6CFC2",
+    borderLight: "#E9E3D7",
+
     inputBackground: "#FFFFFF",
-    placeholder: "#8E8E93",
-    success: "#34C759",
-    warning: "#FF9500",
-    error: "#FF3B30",
-    info: "#007AFF",
-    overlay: "rgba(0, 0, 0, 0.6)",
+    placeholder: "#9C9286",
+
+    success: "#6F8F72",
+    warning: "#D4A373",
+    error: "#B55239",
+    info: "#7A8C6D",
+
+    overlay: "rgba(0,0,0,0.6)",
     shadow: "#000000",
-    badgeBackground: "#F2F2F7",
-    badgeText: "#3C3C43"
+
+    badgeBackground: "#EFE7D8",
+    badgeText: "#5C5246"
   },
 
   spacing: {
@@ -61,10 +69,10 @@ export const lightTheme: Theme = {
   },
 
   borderRadius: {
-    sm: 4,
-    md: 8,
-    lg: 12,
-    xl: 16,
+    sm: 6,
+    md: 10,
+    lg: 14,
+    xl: 18,
     full: 9999
   },
 
@@ -72,21 +80,21 @@ export const lightTheme: Theme = {
     small: {
       shadowColor: "#000000",
       shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.05,
+      shadowOpacity: 0.04,
       shadowRadius: 2,
       elevation: 1
     },
     medium: {
       shadowColor: "#000000",
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
+      shadowOpacity: 0.08,
       shadowRadius: 4,
       elevation: 3
     },
     large: {
       shadowColor: "#000000",
       shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.15,
+      shadowOpacity: 0.12,
       shadowRadius: 8,
       elevation: 5
     }

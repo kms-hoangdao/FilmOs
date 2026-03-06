@@ -1,9 +1,9 @@
 import React, {
-    createContext,
-    ReactNode,
-    useContext,
-    useEffect,
-    useState
+  createContext,
+  ReactNode,
+  useContext,
+  useEffect,
+  useState
 } from "react";
 import { useColorScheme } from "react-native";
 import { getThemePreference, saveThemePreference } from "./theme.storage";
@@ -31,7 +31,9 @@ interface ThemeProviderProps {
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const systemColorScheme = useColorScheme();
-  const [themeMode, setThemeModeState] = useState<ThemeMode>(ThemeMode.AUTO);
+  const themeModeState = useState<ThemeMode>(ThemeMode.AUTO);
+  const themeMode = themeModeState[0];
+  const setThemeModeState = themeModeState[1];
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -55,15 +57,13 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const theme = getTheme(themeMode, systemColorScheme);
   const isDark = theme.isDark;
 
-  const setThemeMode = async (mode: ThemeMode) => {
-    try {
-      setThemeModeState(mode);
-      await saveThemePreference(mode);
-    } catch (error) {
+  const setThemeMode = (mode: ThemeMode): void => {
+    setThemeModeState(mode);
+    saveThemePreference(mode).catch((error) => {
       if (__DEV__) {
         console.warn(ERROR_THEME_SAVE, error);
       }
-    }
+    });
   };
 
   const toggleTheme = () => {
@@ -77,13 +77,16 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     }
   };
 
-  const contextValue: ThemeContextValue = {
-    theme,
-    themeMode,
-    isDark,
-    setThemeMode,
-    toggleTheme
-  };
+  const contextValue = React.useMemo<ThemeContextValue>(
+    () => ({
+      theme,
+      themeMode,
+      isDark,
+      setThemeMode,
+      toggleTheme
+    }),
+    [theme, themeMode, isDark]
+  );
 
   if (isLoading) {
     return null;

@@ -27,15 +27,10 @@
     "title": "Tạo Cuộn Phim",
     "subtitle": "Thêm cuộn phim mới vào bộ sưu tập",
     "form": {
-      "filmBrand": {
-        "label": "Thương Hiệu *",
-        "placeholder": "vd: Kodak, Fujifilm, Ilford",
-        "error": "Thương hiệu là bắt buộc"
-      },
-      "filmModel": {
-        "label": "Loại Phim *",
-        "placeholder": "vd: Portra 400, Ektar 100",
-        "error": "Loại phim là bắt buộc"
+      "name": {
+        "label": "Tên Cuộn Phim *",
+        "placeholder": "vd: Kodak Portra 400, Fujifilm C200",
+        "error": "Tên cuộn phim là bắt buộc"
       },
       "iso": {
         "label": "ISO *",
@@ -87,13 +82,14 @@
     "loading": "Đang tải...",
     "notFound": "Không tìm thấy cuộn phim",
     "goBack": "Quay Lại",
+    "back": "Quay Lại",
+    "add": "Thêm",
     "sections": {
       "rollInfo": "Thông Tin Cuộn Phim",
       "photos": "Ảnh ({{count}})"
     },
     "info": {
-      "filmBrand": "Thương hiệu:",
-      "filmModel": "Loại phim:",
+      "name": "Tên cuộn phim:",
       "iso": "ISO:",
       "totalExposures": "Tổng số ảnh:",
       "photosImported": "Ảnh đã nhập:"

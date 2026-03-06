@@ -1,9 +1,9 @@
 {
   "home": {
-    "title": "Film Rolls",
+    "title": "Rolls",
     "subtitle_one": "{{count}} roll",
     "subtitle_other": "{{count}} rolls",
-    "newRoll": "New Roll",
+    "newRoll": "Add New",
     "loading": "Loading rolls...",
     "empty": {
       "icon": "📷",
@@ -27,15 +27,10 @@
     "title": "Create Film Roll",
     "subtitle": "Add a new film roll to your collection",
     "form": {
-      "filmBrand": {
-        "label": "Film Brand *",
-        "placeholder": "e.g., Kodak, Fujifilm, Ilford",
-        "error": "Film brand is required"
-      },
-      "filmModel": {
-        "label": "Film Model *",
-        "placeholder": "e.g., Portra 400, Ektar 100",
-        "error": "Film model is required"
+      "name": {
+        "label": "Roll Name *",
+        "placeholder": "e.g., Kodak Portra 400, Fujifilm C200",
+        "error": "Roll name is required"
       },
       "iso": {
         "label": "ISO *",
@@ -87,13 +82,14 @@
     "loading": "Loading...",
     "notFound": "Roll not found",
     "goBack": "Go Back",
+    "back": "Back",
+    "add": "Add",
     "sections": {
       "rollInfo": "Roll Information",
       "photos": "Photos ({{count}})"
     },
     "info": {
-      "filmBrand": "Film Brand:",
-      "filmModel": "Film Model:",
+      "name": "Roll Name:",
       "iso": "ISO:",
       "totalExposures": "Total Exposures:",
       "photosImported": "Photos Imported:"

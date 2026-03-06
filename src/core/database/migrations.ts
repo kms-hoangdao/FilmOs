@@ -119,6 +119,67 @@ export const runMigrations = () => {
       // Don't throw - this is non-critical for existing functionality
     }
 
+    // Migration: Combine film_brand and film_model into single 'name' column
+    try {
+      const rollsTableInfo = db.getAllSync(`PRAGMA table_info(rolls)`);
+      const hasFilmBrand = (rollsTableInfo as any[]).some(
+        (col: any) => col.name === "film_brand"
+      );
+      const hasFilmModel = (rollsTableInfo as any[]).some(
+        (col: any) => col.name === "film_model"
+      );
+      const hasName = (rollsTableInfo as any[]).some(
+        (col: any) => col.name === "name"
+      );
+
+      if ((hasFilmBrand || hasFilmModel) && !hasName) {
+        console.log("Migrating film_brand and film_model to name column...");
+
+        // Add name column
+        db.execSync(`ALTER TABLE rolls ADD COLUMN name TEXT;`);
+
+        // Combine film_brand and film_model into name
+        db.execSync(`
+          UPDATE rolls 
+          SET name = TRIM(COALESCE(film_brand, '') || ' ' || COALESCE(film_model, ''))
+          WHERE name IS NULL;
+        `);
+
+        // Create temp table with new schema
+        db.execSync(`
+          CREATE TABLE rolls_new (
+            id TEXT PRIMARY KEY,
+            name TEXT,
+            iso INTEGER,
+            total_exposures INTEGER,
+            aperture TEXT,
+            shutter_speed TEXT,
+            location TEXT,
+            date_loaded TEXT,
+            note TEXT,
+            created_at TEXT,
+            updated_at TEXT
+          );
+        `);
+
+        // Copy data to new table
+        db.execSync(`
+          INSERT INTO rolls_new (id, name, iso, total_exposures, aperture, shutter_speed, location, date_loaded, note, created_at, updated_at)
+          SELECT id, name, iso, total_exposures, aperture, shutter_speed, location, date_loaded, note, created_at, updated_at
+          FROM rolls;
+        `);
+
+        // Drop old table and rename new table
+        db.execSync(`DROP TABLE rolls;`);
+        db.execSync(`ALTER TABLE rolls_new RENAME TO rolls;`);
+
+        console.log("Successfully migrated to name column");
+      }
+    } catch (error) {
+      console.error("Error migrating to name column:", error);
+      // Don't throw - this is non-critical for existing functionality
+    }
+
     console.log("Database migrations completed successfully");
   } catch (error) {
     console.error("Error running migrations:", error);

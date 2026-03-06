@@ -9,8 +9,7 @@ export const SCHEMA = {
   ROLLS: `
     CREATE TABLE IF NOT EXISTS rolls (
       id TEXT PRIMARY KEY,
-      film_brand TEXT,
-      film_model TEXT,
+      name TEXT,
       iso INTEGER,
       total_exposures INTEGER,
       aperture TEXT,

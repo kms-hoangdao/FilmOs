@@ -210,7 +210,7 @@ export default function SettingsScreen() {
   });
 
   return (
-    <ScreenContainer>
+    <ScreenContainer showBackButton title={t("settings.title")}>
       <ScrollView style={styles.container}>
         {/* Appearance Section */}
         <View style={styles.section}>

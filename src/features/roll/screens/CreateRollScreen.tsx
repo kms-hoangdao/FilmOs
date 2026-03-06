@@ -29,8 +29,7 @@ export default function CreateRollScreen() {
   const { t } = useTranslation();
 
   const [formData, setFormData] = useState<CreateRollInput>({
-    filmBrand: "",
-    filmModel: "",
+    name: "",
     iso: 400,
     totalExposures: 36,
     aperture: "",
@@ -42,10 +41,9 @@ export default function CreateRollScreen() {
 
   // Auto-fill form when params are provided
   useEffect(() => {
-    if (params.filmBrand || params.filmModel || params.iso) {
+    if (params.name || params.iso) {
       setFormData({
-        filmBrand: (params.filmBrand as string) || "",
-        filmModel: (params.filmModel as string) || "",
+        name: (params.name as string) || "",
         iso: params.iso ? Number.parseInt(params.iso as string) : 400,
         totalExposures: params.totalExposures
           ? Number.parseInt(params.totalExposures as string)
@@ -57,11 +55,10 @@ export default function CreateRollScreen() {
         note: ""
       });
     }
-  }, [params.filmBrand, params.filmModel, params.iso, params.totalExposures]);
+  }, [params.name, params.iso, params.totalExposures]);
 
   const [errors, setErrors] = useState<{
-    filmBrand?: string;
-    filmModel?: string;
+    name?: string;
     iso?: string;
     totalExposures?: string;
   }>({});
@@ -69,12 +66,8 @@ export default function CreateRollScreen() {
   const validateForm = (): boolean => {
     const newErrors: typeof errors = {};
 
-    if (!formData.filmBrand.trim()) {
-      newErrors.filmBrand = t("createRoll.form.filmBrand.error");
-    }
-
-    if (!formData.filmModel.trim()) {
-      newErrors.filmModel = t("createRoll.form.filmModel.error");
+    if (!formData.name.trim()) {
+      newErrors.name = t("createRoll.form.name.error");
     }
 
     if (!formData.iso || formData.iso < 1) {
@@ -122,7 +115,7 @@ export default function CreateRollScreen() {
   };
 
   return (
-    <ScreenContainer>
+    <ScreenContainer showBackButton title={t("createRoll.title")}>
       <KeyboardAvoidingView
         style={styles.container}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -145,29 +138,16 @@ export default function CreateRollScreen() {
 
             <View style={styles.form}>
               <Input
-                label={t("createRoll.form.filmBrand.label")}
-                placeholder={t("createRoll.form.filmBrand.placeholder")}
-                value={formData.filmBrand}
+                label={t("createRoll.form.name.label")}
+                placeholder={t("createRoll.form.name.placeholder")}
+                value={formData.name}
                 onChangeText={(text) => {
-                  setFormData({ ...formData, filmBrand: text });
-                  if (errors.filmBrand) {
-                    setErrors({ ...errors, filmBrand: undefined });
+                  setFormData({ ...formData, name: text });
+                  if (errors.name) {
+                    setErrors({ ...errors, name: undefined });
                   }
                 }}
-                error={errors.filmBrand}
-              />
-
-              <Input
-                label={t("createRoll.form.filmModel.label")}
-                placeholder={t("createRoll.form.filmModel.placeholder")}
-                value={formData.filmModel}
-                onChangeText={(text) => {
-                  setFormData({ ...formData, filmModel: text });
-                  if (errors.filmModel) {
-                    setErrors({ ...errors, filmModel: undefined });
-                  }
-                }}
-                error={errors.filmModel}
+                error={errors.name}
               />
 
               <Input

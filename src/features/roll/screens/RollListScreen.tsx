@@ -2,13 +2,13 @@ import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  FlatList,
-  Image,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View
+    FlatList,
+    Image,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View
 } from "react-native";
 import { ScreenContainer } from "../../../components/ScreenContainer";
 import { ROLL_LIST } from "../../../core/database/rollList";
@@ -38,8 +38,7 @@ export default function RollListScreen() {
     router.push({
       pathname: "/create-roll",
       params: {
-        filmBrand: film.name.split(" ")[0],
-        filmModel: film.name.split(" ").slice(1).join(" "),
+        name: film.name,
         iso: film.iso.toString()
       }
     } as any);
@@ -126,7 +125,7 @@ export default function RollListScreen() {
   );
 
   return (
-    <ScreenContainer>
+    <ScreenContainer showBackButton>
       <View style={styles.container}>
         <View style={styles.header}>
           <Text style={[styles.title, { color: theme.colors.text }]}>
