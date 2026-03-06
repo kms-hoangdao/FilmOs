@@ -1,50 +1,253 @@
-# Welcome to your Expo app 👋
+# FilmOS(React Native)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A **mobile app for film photographers** to log film rolls and track shot metadata.
 
-## Get started
+---
 
-1. Install dependencies
+## 📸 Overview
 
-   ```bash
-   npm install
-   ```
+FilmOS allows photographers to:
 
-2. Start the app
+- Track film rolls
+- Log shot metadata (aperture, shutter speed, focal length)
+- Attach reference images
+- Organize film photography workflow
 
-   ```bash
-   npx expo start
-   ```
+The app is designed with a **local-first architecture**, meaning it works completely offline and can optionally support cloud sync later.
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🚀 Features (MVP)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 🎞 Roll Management
 
-## Get a fresh project
+- Create a film roll
+- Track roll progress (e.g., 12 / 36 shots)
+- View active and completed rolls
 
-When you're ready, run:
+### 📷 Shot Logging
 
-```bash
-npm run reset-project
+- Add shot metadata
+- Aperture
+- Shutter speed
+- Focal length
+- Notes
+- Attach reference image
+
+### 🗂 Data Management
+
+- Local SQLite database
+- Offline-first workflow
+- Export / Import backup (JSON)
+
+---
+
+## 🧱 Architecture
+
+The app follows a **clean architecture with repository pattern** to allow future backend integration.
+
+```
+UI (Screens)
+   ↓
+State Store (Zustand)
+   ↓
+Repository Layer
+   ↓
+Local DataSource (SQLite)
+   ↓
+Remote DataSource (Future backend)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Key Principles
 
-## Learn more
+- UI does not depend on database
+- Repository abstracts data access
+- Ready for cloud sync in the future
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 📁 Project Structure
 
-## Join the community
+```
+src/
+ ├── features/
+ │    ├── roll/
+ │    │     ├── screens/
+ │    │     ├── components/
+ │    │     ├── roll.repository.ts
+ │    │     ├── roll.store.ts
+ │    │     └── roll.types.ts
+ │
+ │    └── shot/
+ │
+ ├── core/
+ │    ├── database/
+ │    ├── network/
+ │    ├── storage/
+ │    └── sync/
+ │
+ ├── navigation/
+ ├── components/
+ └── utils/
+```
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🗃 Database Schema
+
+### Rolls
+
+| Field           | Type      |
+| --------------- | --------- |
+| id              | uuid      |
+| film_brand      | string    |
+| film_model      | string    |
+| iso             | number    |
+| total_exposures | number    |
+| created_at      | timestamp |
+| updated_at      | timestamp |
+
+### Shots
+
+| Field         | Type      |
+| ------------- | --------- |
+| id            | uuid      |
+| roll_id       | uuid      |
+| shot_number   | number    |
+| aperture      | string    |
+| shutter_speed | string    |
+| focal_length  | number    |
+| note          | text      |
+| image_uri     | string    |
+| created_at    | timestamp |
+
+---
+
+## 🖼 Image Storage
+
+Images are stored locally using:
+
+- `expo-image-picker`
+- `expo-file-system`
+
+Structure:
+
+```
+app-storage/
+   rolls/
+      roll-id/
+         shot-1.jpg
+         shot-2.jpg
+```
+
+Only the **image path** is stored in the database.
+
+---
+
+## ⚙️ Tech Stack
+
+- React Native (Expo)
+- TypeScript
+- SQLite (`expo-sqlite`)
+- Zustand (state management)
+- React Navigation
+- Expo Image Picker
+- Expo File System
+
+---
+
+## 🛠 Installation
+
+Clone the repository:
+
+```
+git clone https://github.com/your-username/filmer-clone.git
+```
+
+Install dependencies:
+
+```
+npm install
+```
+
+Run the project:
+
+```
+npx expo start
+```
+
+---
+
+## 📦 Future Improvements
+
+Planned features for later versions:
+
+- Cloud synchronization
+- Multi-device support
+- User authentication
+- Cloud image storage
+- Film library database
+- Shot analytics
+
+---
+
+## ☁️ Future Backend (Optional not now)
+
+Possible backend options:
+
+- Supabase
+- Firebase
+- Custom API (NestJS)
+
+Images would be stored using **object storage** such as:
+
+- AWS S3
+- Supabase Storage
+- Cloudflare R2
+
+---
+
+## 🧪 Testing
+
+Recommended testing tools:
+
+- Jest
+- React Native Testing Library
+
+---
+
+## 📱 Release
+
+To build for iOS / Android:
+
+```
+npx expo prebuild
+npx expo run:ios
+```
+
+or use:
+
+```
+eas build
+```
+
+---
+
+## 🤝 Contributing
+
+Pull requests are welcome.
+For major changes, please open an issue first to discuss what you would like to change.
+
+---
+
+## 📄 License
+
+MIT License
+
+---
+
+## 👨‍💻 Author
+
+Created by **Dao Viet Hoang**
+
+Film photography enthusiast & software developer.
