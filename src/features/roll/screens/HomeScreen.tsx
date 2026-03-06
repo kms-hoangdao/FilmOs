@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
 import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import {
   FlatList,
   Image,
@@ -8,7 +9,6 @@ import {
   TouchableOpacity,
   View
 } from "react-native";
-import { useTranslation } from "react-i18next";
 import { Button } from "../../../components/Button";
 import { Card } from "../../../components/Card";
 import { ScreenContainer } from "../../../components/ScreenContainer";
@@ -47,15 +47,20 @@ export default function HomeScreen() {
   const renderEmptyState = () => (
     <View style={styles.emptyContainer}>
       <View style={styles.emptyContent}>
-        <Text style={styles.emptyIcon}>{t('home.empty.icon')}</Text>
+        <Text style={styles.emptyIcon}>{t("home.empty.icon")}</Text>
         <Text style={[styles.emptyTitle, { color: theme.colors.text }]}>
-          {t('home.empty.title')}
+          {t("home.empty.title")}
         </Text>
-        <Text style={[styles.emptyDescription, { color: theme.colors.textSecondary }]}>
-          {t('home.empty.description')}
+        <Text
+          style={[
+            styles.emptyDescription,
+            { color: theme.colors.textSecondary }
+          ]}
+        >
+          {t("home.empty.description")}
         </Text>
         <Button
-          title={t('home.empty.button')}
+          title={t("home.empty.button")}
           onPress={handleCreateRoll}
           style={styles.emptyButton}
         />
@@ -78,12 +83,24 @@ export default function HomeScreen() {
               <Text style={[styles.rollBrand, { color: theme.colors.text }]}>
                 {item.filmBrand}
               </Text>
-              <Text style={[styles.rollModel, { color: theme.colors.textSecondary }]}>
+              <Text
+                style={[
+                  styles.rollModel,
+                  { color: theme.colors.textSecondary }
+                ]}
+              >
                 {item.filmModel}
               </Text>
             </View>
-            <View style={[styles.isoBadge, { backgroundColor: theme.colors.primary }]}>
-              <Text style={styles.isoText}>{t('home.card.iso', { iso: item.iso })}</Text>
+            <View
+              style={[
+                styles.isoBadge,
+                { backgroundColor: theme.colors.primary }
+              ]}
+            >
+              <Text style={styles.isoText}>
+                {t("home.card.iso", { iso: item.iso })}
+              </Text>
             </View>
           </View>
 
@@ -110,17 +127,35 @@ export default function HomeScreen() {
           )}
 
           {photoCount > 0 && (
-            <View style={[styles.photoCountBadge, { backgroundColor: theme.colors.surface }]}>
-              <Text style={[styles.photoCountText, { color: theme.colors.textTertiary }]}>
-                📷 {t(`home.card.photo_${photoCount === 1 ? 'one' : 'other'}`, { count: photoCount })}
+            <View
+              style={[
+                styles.photoCountBadge,
+                { backgroundColor: theme.colors.surface }
+              ]}
+            >
+              <Text
+                style={[
+                  styles.photoCountText,
+                  { color: theme.colors.textTertiary }
+                ]}
+              >
+                📷{" "}
+                {t(`home.card.photo_${photoCount === 1 ? "one" : "other"}`, {
+                  count: photoCount
+                })}
               </Text>
             </View>
           )}
 
           <View style={styles.rollDetails}>
             <View style={styles.detailRow}>
-              <Text style={[styles.detailLabel, { color: theme.colors.textSecondary }]}>
-                {t('home.card.exposures')}
+              <Text
+                style={[
+                  styles.detailLabel,
+                  { color: theme.colors.textSecondary }
+                ]}
+              >
+                {t("home.card.exposures")}
               </Text>
               <Text style={[styles.detailValue, { color: theme.colors.text }]}>
                 {item.totalExposures}
@@ -129,10 +164,17 @@ export default function HomeScreen() {
 
             {!!item.dateLoaded && (
               <View style={styles.detailRow}>
-                <Text style={[styles.detailLabel, { color: theme.colors.textSecondary }]}>
-                  {t('home.card.loaded')}
+                <Text
+                  style={[
+                    styles.detailLabel,
+                    { color: theme.colors.textSecondary }
+                  ]}
+                >
+                  {t("home.card.loaded")}
                 </Text>
-                <Text style={[styles.detailValue, { color: theme.colors.text }]}>
+                <Text
+                  style={[styles.detailValue, { color: theme.colors.text }]}
+                >
                   {formatDate(item.dateLoaded)}
                 </Text>
               </View>
@@ -140,10 +182,18 @@ export default function HomeScreen() {
 
             {!!item.location && (
               <View style={styles.detailRow}>
-                <Text style={[styles.detailLabel, { color: theme.colors.textSecondary }]}>
-                  {t('home.card.location')}
+                <Text
+                  style={[
+                    styles.detailLabel,
+                    { color: theme.colors.textSecondary }
+                  ]}
+                >
+                  {t("home.card.location")}
                 </Text>
-                <Text style={[styles.detailValue, { color: theme.colors.text }]} numberOfLines={1}>
+                <Text
+                  style={[styles.detailValue, { color: theme.colors.text }]}
+                  numberOfLines={1}
+                >
                   {item.location}
                 </Text>
               </View>
@@ -151,10 +201,17 @@ export default function HomeScreen() {
 
             {!!item.aperture && (
               <View style={styles.detailRow}>
-                <Text style={[styles.detailLabel, { color: theme.colors.textSecondary }]}>
-                  {t('home.card.aperture')}
+                <Text
+                  style={[
+                    styles.detailLabel,
+                    { color: theme.colors.textSecondary }
+                  ]}
+                >
+                  {t("home.card.aperture")}
                 </Text>
-                <Text style={[styles.detailValue, { color: theme.colors.text }]}>
+                <Text
+                  style={[styles.detailValue, { color: theme.colors.text }]}
+                >
                   {item.aperture}
                 </Text>
               </View>
@@ -162,10 +219,17 @@ export default function HomeScreen() {
 
             {!!item.shutterSpeed && (
               <View style={styles.detailRow}>
-                <Text style={[styles.detailLabel, { color: theme.colors.textSecondary }]}>
-                  {t('home.card.shutter')}
+                <Text
+                  style={[
+                    styles.detailLabel,
+                    { color: theme.colors.textSecondary }
+                  ]}
+                >
+                  {t("home.card.shutter")}
                 </Text>
-                <Text style={[styles.detailValue, { color: theme.colors.text }]}>
+                <Text
+                  style={[styles.detailValue, { color: theme.colors.text }]}
+                >
                   {item.shutterSpeed}
                 </Text>
               </View>
@@ -173,16 +237,31 @@ export default function HomeScreen() {
           </View>
 
           {!!item.note && (
-            <View style={[styles.noteContainer, { backgroundColor: theme.colors.surface }]}>
-              <Text style={[styles.noteText, { color: theme.colors.textTertiary }]} numberOfLines={2}>
+            <View
+              style={[
+                styles.noteContainer,
+                { backgroundColor: theme.colors.surface }
+              ]}
+            >
+              <Text
+                style={[styles.noteText, { color: theme.colors.textTertiary }]}
+                numberOfLines={2}
+              >
                 {item.note}
               </Text>
             </View>
           )}
 
-          <View style={[styles.rollFooter, { borderTopColor: theme.colors.border }]}>
-            <Text style={[styles.createdDate, { color: theme.colors.textSecondary }]}>
-              {t('home.card.created', { date: formatDate(item.createdAt) })}
+          <View
+            style={[styles.rollFooter, { borderTopColor: theme.colors.border }]}
+          >
+            <Text
+              style={[
+                styles.createdDate,
+                { color: theme.colors.textSecondary }
+              ]}
+            >
+              {t("home.card.created", { date: formatDate(item.createdAt) })}
             </Text>
           </View>
         </Card>
@@ -194,15 +273,17 @@ export default function HomeScreen() {
     <View style={styles.header}>
       <View>
         <Text style={[styles.title, { color: theme.colors.text }]}>
-          {t('home.title')}
+          {t("home.title")}
         </Text>
         <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>
-          {t(`home.subtitle_${rolls.length === 1 ? 'one' : 'other'}`, { count: rolls.length })}
+          {t(`home.subtitle_${rolls.length === 1 ? "one" : "other"}`, {
+            count: rolls.length
+          })}
         </Text>
       </View>
       {rolls.length > 0 && (
         <Button
-          title={t('home.newRoll')}
+          title={t("home.newRoll")}
           onPress={handleCreateRoll}
           style={styles.newButton}
         />
@@ -214,8 +295,10 @@ export default function HomeScreen() {
     return (
       <ScreenContainer>
         <View style={styles.centerContainer}>
-          <Text style={[styles.loadingText, { color: theme.colors.textSecondary }]}>
-            {t('home.loading')}
+          <Text
+            style={[styles.loadingText, { color: theme.colors.textSecondary }]}
+          >
+            {t("home.loading")}
           </Text>
         </View>
       </ScreenContainer>

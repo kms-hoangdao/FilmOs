@@ -1,6 +1,7 @@
 import * as ImagePicker from "expo-image-picker";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
   Alert,
@@ -11,7 +12,6 @@ import {
   TouchableOpacity,
   View
 } from "react-native";
-import { useTranslation } from "react-i18next";
 import { Button } from "../../../components/Button";
 import { ScreenContainer } from "../../../components/ScreenContainer";
 import { useTheme } from "../../../core/theme";
@@ -54,12 +54,12 @@ export default function RollDetailScreen() {
 
   const handleDeleteRoll = () => {
     Alert.alert(
-      t('rollDetail.alerts.deleteRoll.title'),
-      t('rollDetail.alerts.deleteRoll.message'),
+      t("rollDetail.alerts.deleteRoll.title"),
+      t("rollDetail.alerts.deleteRoll.message"),
       [
-        { text: t('rollDetail.alerts.deleteRoll.cancel'), style: "cancel" },
+        { text: t("rollDetail.alerts.deleteRoll.cancel"), style: "cancel" },
         {
-          text: t('rollDetail.alerts.deleteRoll.delete'),
+          text: t("rollDetail.alerts.deleteRoll.delete"),
           style: "destructive",
           onPress: () => {
             if (id) {
@@ -81,8 +81,8 @@ export default function RollDetailScreen() {
 
     if (!permissionResult.granted) {
       Alert.alert(
-        t('rollDetail.alerts.permissionRequired.title'),
-        t('rollDetail.alerts.permissionRequired.message')
+        t("rollDetail.alerts.permissionRequired.title"),
+        t("rollDetail.alerts.permissionRequired.message")
       );
       return;
     }
@@ -126,18 +126,27 @@ export default function RollDetailScreen() {
       // Show appropriate feedback
       if (importedCount === 0 && duplicateCount > 0) {
         Alert.alert(
-          t('rollDetail.alerts.noNewPhotos.title'),
-          t(`rollDetail.alerts.noNewPhotos.message_${duplicateCount === 1 ? 'one' : 'other'}`, { count: duplicateCount })
+          t("rollDetail.alerts.noNewPhotos.title"),
+          t(
+            `rollDetail.alerts.noNewPhotos.message_${duplicateCount === 1 ? "one" : "other"}`,
+            { count: duplicateCount }
+          )
         );
       } else if (importedCount > 0 && duplicateCount > 0) {
         Alert.alert(
-          t('rollDetail.alerts.importComplete.title'),
-          t('rollDetail.alerts.importComplete.message', { imported: importedCount, duplicates: duplicateCount })
+          t("rollDetail.alerts.importComplete.title"),
+          t("rollDetail.alerts.importComplete.message", {
+            imported: importedCount,
+            duplicates: duplicateCount
+          })
         );
       } else if (importedCount > 0) {
         Alert.alert(
-          t('rollDetail.alerts.importSuccess.title'),
-          t(`rollDetail.alerts.importSuccess.message_${importedCount === 1 ? 'one' : 'other'}`, { count: importedCount })
+          t("rollDetail.alerts.importSuccess.title"),
+          t(
+            `rollDetail.alerts.importSuccess.message_${importedCount === 1 ? "one" : "other"}`,
+            { count: importedCount }
+          )
         );
       }
     }
@@ -145,12 +154,12 @@ export default function RollDetailScreen() {
 
   const handleDeletePhoto = (photoId: string) => {
     Alert.alert(
-      t('rollDetail.alerts.deletePhoto.title'),
-      t('rollDetail.alerts.deletePhoto.message'),
+      t("rollDetail.alerts.deletePhoto.title"),
+      t("rollDetail.alerts.deletePhoto.message"),
       [
-        { text: t('rollDetail.alerts.deletePhoto.cancel'), style: "cancel" },
+        { text: t("rollDetail.alerts.deletePhoto.cancel"), style: "cancel" },
         {
-          text: t('rollDetail.alerts.deletePhoto.delete'),
+          text: t("rollDetail.alerts.deletePhoto.delete"),
           style: "destructive",
           onPress: () => {
             removePhoto(photoId);
@@ -177,7 +186,10 @@ export default function RollDetailScreen() {
           <Text style={[styles.errorText, { color: theme.colors.error }]}>
             {error}
           </Text>
-          <Button title={t('rollDetail.goBack')} onPress={() => router.back()} />
+          <Button
+            title={t("rollDetail.goBack")}
+            onPress={() => router.back()}
+          />
         </View>
       </ScreenContainer>
     );
@@ -188,9 +200,12 @@ export default function RollDetailScreen() {
       <ScreenContainer>
         <View style={styles.centerContainer}>
           <Text style={[styles.errorText, { color: theme.colors.error }]}>
-            {t('rollDetail.notFound')}
+            {t("rollDetail.notFound")}
           </Text>
-          <Button title={t('rollDetail.goBack')} onPress={() => router.back()} />
+          <Button
+            title={t("rollDetail.goBack")}
+            onPress={() => router.back()}
+          />
         </View>
       </ScreenContainer>
     );
@@ -203,47 +218,87 @@ export default function RollDetailScreen() {
           {/* Roll Details */}
           <View style={styles.section}>
             <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
-              {t('rollDetail.sections.rollInfo')}
+              {t("rollDetail.sections.rollInfo")}
             </Text>
-            <View style={[styles.card, { 
-              backgroundColor: theme.colors.card,
-              shadowColor: theme.colors.shadow
-            }]}>
-              <View style={[styles.infoRow, { borderBottomColor: theme.colors.border }]}>
-                <Text style={[styles.label, { color: theme.colors.textSecondary }]}>
-                  {t('rollDetail.info.filmBrand')}
+            <View
+              style={[
+                styles.card,
+                {
+                  backgroundColor: theme.colors.card,
+                  shadowColor: theme.colors.shadow
+                }
+              ]}
+            >
+              <View
+                style={[
+                  styles.infoRow,
+                  { borderBottomColor: theme.colors.border }
+                ]}
+              >
+                <Text
+                  style={[styles.label, { color: theme.colors.textSecondary }]}
+                >
+                  {t("rollDetail.info.filmBrand")}
                 </Text>
                 <Text style={[styles.value, { color: theme.colors.text }]}>
                   {selectedRoll.filmBrand}
                 </Text>
               </View>
-              <View style={[styles.infoRow, { borderBottomColor: theme.colors.border }]}>
-                <Text style={[styles.label, { color: theme.colors.textSecondary }]}>
-                  {t('rollDetail.info.filmModel')}
+              <View
+                style={[
+                  styles.infoRow,
+                  { borderBottomColor: theme.colors.border }
+                ]}
+              >
+                <Text
+                  style={[styles.label, { color: theme.colors.textSecondary }]}
+                >
+                  {t("rollDetail.info.filmModel")}
                 </Text>
                 <Text style={[styles.value, { color: theme.colors.text }]}>
                   {selectedRoll.filmModel}
                 </Text>
               </View>
-              <View style={[styles.infoRow, { borderBottomColor: theme.colors.border }]}>
-                <Text style={[styles.label, { color: theme.colors.textSecondary }]}>
-                  {t('rollDetail.info.iso')}
+              <View
+                style={[
+                  styles.infoRow,
+                  { borderBottomColor: theme.colors.border }
+                ]}
+              >
+                <Text
+                  style={[styles.label, { color: theme.colors.textSecondary }]}
+                >
+                  {t("rollDetail.info.iso")}
                 </Text>
                 <Text style={[styles.value, { color: theme.colors.text }]}>
                   {selectedRoll.iso}
                 </Text>
               </View>
-              <View style={[styles.infoRow, { borderBottomColor: theme.colors.border }]}>
-                <Text style={[styles.label, { color: theme.colors.textSecondary }]}>
-                  {t('rollDetail.info.totalExposures')}
+              <View
+                style={[
+                  styles.infoRow,
+                  { borderBottomColor: theme.colors.border }
+                ]}
+              >
+                <Text
+                  style={[styles.label, { color: theme.colors.textSecondary }]}
+                >
+                  {t("rollDetail.info.totalExposures")}
                 </Text>
                 <Text style={[styles.value, { color: theme.colors.text }]}>
                   {selectedRoll.totalExposures}
                 </Text>
               </View>
-              <View style={[styles.infoRow, { borderBottomColor: theme.colors.border }]}>
-                <Text style={[styles.label, { color: theme.colors.textSecondary }]}>
-                  {t('rollDetail.info.photosImported')}
+              <View
+                style={[
+                  styles.infoRow,
+                  { borderBottomColor: theme.colors.border }
+                ]}
+              >
+                <Text
+                  style={[styles.label, { color: theme.colors.textSecondary }]}
+                >
+                  {t("rollDetail.info.photosImported")}
                 </Text>
                 <Text style={[styles.value, { color: theme.colors.text }]}>
                   {photos.length} / {selectedRoll.totalExposures}
@@ -256,18 +311,28 @@ export default function RollDetailScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
-                {t('rollDetail.sections.photos', { count: photos.length })}
+                {t("rollDetail.sections.photos", { count: photos.length })}
               </Text>
               <Button
-                title={t('rollDetail.photos.importButton')}
+                title={t("rollDetail.photos.importButton")}
                 onPress={handleImportPhoto}
                 style={styles.importButton}
               />
             </View>
             {photos.length === 0 ? (
-              <View style={[styles.emptyContainer, { backgroundColor: theme.colors.card }]}>
-                <Text style={[styles.emptyText, { color: theme.colors.textSecondary }]}>
-                  {t('rollDetail.photos.empty')}
+              <View
+                style={[
+                  styles.emptyContainer,
+                  { backgroundColor: theme.colors.card }
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.emptyText,
+                    { color: theme.colors.textSecondary }
+                  ]}
+                >
+                  {t("rollDetail.photos.empty")}
                 </Text>
               </View>
             ) : (
@@ -294,7 +359,7 @@ export default function RollDetailScreen() {
           {/* Actions */}
           <View style={styles.actionsSection}>
             <Button
-              title={t('rollDetail.photos.deleteButton')}
+              title={t("rollDetail.photos.deleteButton")}
               onPress={handleDeleteRoll}
               style={[styles.actionButton, styles.deleteRollButton]}
             />

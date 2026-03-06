@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   FlatList,
   Image,
@@ -9,10 +10,9 @@ import {
   TouchableOpacity,
   View
 } from "react-native";
-import { useTranslation } from "react-i18next";
 import { ScreenContainer } from "../../../components/ScreenContainer";
-import { useTheme } from "../../../core/theme";
 import { ROLL_LIST } from "../../../core/database/rollList";
+import { useTheme } from "../../../core/theme";
 
 interface FilmRoll {
   name: string;
@@ -56,10 +56,13 @@ export default function RollListScreen() {
 
   const renderRollItem = ({ item }: { item: FilmRoll }) => (
     <TouchableOpacity
-      style={[styles.rollCard, { 
-        backgroundColor: theme.colors.card,
-        shadowColor: theme.colors.shadow
-      }]}
+      style={[
+        styles.rollCard,
+        {
+          backgroundColor: theme.colors.card,
+          shadowColor: theme.colors.shadow
+        }
+      ]}
       onPress={() => handleRollPress(item)}
       activeOpacity={0.7}
     >
@@ -69,12 +72,24 @@ export default function RollListScreen() {
           {item.name}
         </Text>
         <View style={styles.rollDetails}>
-          <Text style={[styles.rollDetailText, { color: theme.colors.textSecondary }]}>
-            {t('rollCatalog.card.iso', { iso: item.iso })}
+          <Text
+            style={[
+              styles.rollDetailText,
+              { color: theme.colors.textSecondary }
+            ]}
+          >
+            {t("rollCatalog.card.iso", { iso: item.iso })}
           </Text>
-          <Text style={[styles.separator, { color: theme.colors.border }]}>•</Text>
-          <Text style={[styles.rollDetailText, { color: theme.colors.textSecondary }]}>
-            {t('rollCatalog.card.grain', { grain: item.grain })}
+          <Text style={[styles.separator, { color: theme.colors.border }]}>
+            •
+          </Text>
+          <Text
+            style={[
+              styles.rollDetailText,
+              { color: theme.colors.textSecondary }
+            ]}
+          >
+            {t("rollCatalog.card.grain", { grain: item.grain })}
           </Text>
         </View>
         <View style={styles.typeContainer}>
@@ -83,15 +98,25 @@ export default function RollListScreen() {
               {t(`rollCatalog.card.types.${item.type}`)}
             </Text>
           </View>
-          <View style={[styles.toneBadge, { backgroundColor: theme.colors.surface }]}>
-            <Text style={[styles.toneText, { color: theme.colors.textTertiary }]}>
+          <View
+            style={[
+              styles.toneBadge,
+              { backgroundColor: theme.colors.surface }
+            ]}
+          >
+            <Text
+              style={[styles.toneText, { color: theme.colors.textTertiary }]}
+            >
               {item.colorTone}
             </Text>
           </View>
         </View>
         <View style={styles.tagsContainer}>
           {item.bestFor.map((tag) => (
-            <View key={tag} style={[styles.tag, { backgroundColor: theme.colors.primary }]}>
+            <View
+              key={tag}
+              style={[styles.tag, { backgroundColor: theme.colors.primary }]}
+            >
               <Text style={styles.tagText}>{tag}</Text>
             </View>
           ))}
@@ -105,20 +130,28 @@ export default function RollListScreen() {
       <View style={styles.container}>
         <View style={styles.header}>
           <Text style={[styles.title, { color: theme.colors.text }]}>
-            {t('rollCatalog.title')}
+            {t("rollCatalog.title")}
           </Text>
-          <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>
-            {t(`rollCatalog.subtitle_${filteredRolls.length === 1 ? 'one' : 'other'}`, { count: filteredRolls.length })}
+          <Text
+            style={[styles.subtitle, { color: theme.colors.textSecondary }]}
+          >
+            {t(
+              `rollCatalog.subtitle_${filteredRolls.length === 1 ? "one" : "other"}`,
+              { count: filteredRolls.length }
+            )}
           </Text>
         </View>
 
         <View style={styles.searchContainer}>
           <TextInput
-            style={[styles.searchInput, { 
-              backgroundColor: theme.colors.surface,
-              color: theme.colors.text
-            }]}
-            placeholder={t('rollCatalog.search.placeholder')}
+            style={[
+              styles.searchInput,
+              {
+                backgroundColor: theme.colors.surface,
+                color: theme.colors.text
+              }
+            ]}
+            placeholder={t("rollCatalog.search.placeholder")}
             placeholderTextColor={theme.colors.placeholder}
             value={searchQuery}
             onChangeText={setSearchQuery}
