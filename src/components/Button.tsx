@@ -7,8 +7,8 @@ import {
 } from "react-native";
 import { useTheme } from "../core/theme";
 
-const BUTTON_TEXT_COLOR_ON_PRIMARY = '#FFFFFF';
-const BUTTON_BACKGROUND_TRANSPARENT = 'transparent';
+const BUTTON_TEXT_COLOR_ON_PRIMARY = "#FFFFFF";
+const BUTTON_BACKGROUND_TRANSPARENT = "transparent";
 
 interface ButtonProps extends TouchableOpacityProps {
   title: string;
@@ -44,11 +44,15 @@ export const Button: React.FC<ButtonProps> = ({
     switch (variant) {
       case "primary":
       case "secondary":
-        return { color: theme.isDark ? theme.colors.text : BUTTON_TEXT_COLOR_ON_PRIMARY };
+        return {
+          color: theme.isDark ? theme.colors.text : BUTTON_TEXT_COLOR_ON_PRIMARY
+        };
       case "outline":
         return { color: theme.colors.primary };
       default:
-        return { color: theme.isDark ? theme.colors.text : BUTTON_TEXT_COLOR_ON_PRIMARY };
+        return {
+          color: theme.isDark ? theme.colors.text : BUTTON_TEXT_COLOR_ON_PRIMARY
+        };
     }
   };
 

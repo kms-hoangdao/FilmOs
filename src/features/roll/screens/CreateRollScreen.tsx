@@ -9,9 +9,11 @@ import {
   Text,
   View
 } from "react-native";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../../components/Button";
 import { Input } from "../../../components/Input";
 import { ScreenContainer } from "../../../components/ScreenContainer";
+import { useTheme } from "../../../core/theme";
 import { useRollStore } from "../roll.store";
 import type { CreateRollInput } from "../roll.types";
 
@@ -23,6 +25,8 @@ export default function CreateRollScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
   const { addRoll, error } = useRollStore();
+  const { theme } = useTheme();
+  const { t } = useTranslation();
 
   const [formData, setFormData] = useState<CreateRollInput>({
     filmBrand: "",
@@ -66,19 +70,19 @@ export default function CreateRollScreen() {
     const newErrors: typeof errors = {};
 
     if (!formData.filmBrand.trim()) {
-      newErrors.filmBrand = "Film brand is required";
+      newErrors.filmBrand = t('createRoll.form.filmBrand.error');
     }
 
     if (!formData.filmModel.trim()) {
-      newErrors.filmModel = "Film model is required";
+      newErrors.filmModel = t('createRoll.form.filmModel.error');
     }
 
     if (!formData.iso || formData.iso < 1) {
-      newErrors.iso = "ISO must be a positive number";
+      newErrors.iso = t('createRoll.form.iso.error');
     }
 
     if (!formData.totalExposures || formData.totalExposures < 1) {
-      newErrors.totalExposures = "Total exposures must be a positive number";
+      newErrors.totalExposures = t('createRoll.form.totalExposures.error');
     }
 
     setErrors(newErrors);
@@ -92,16 +96,20 @@ export default function CreateRollScreen() {
 
     try {
       const newRoll = addRoll(formData);
-      Alert.alert("Success", "Film roll created successfully!", [
-        {
-          text: "OK",
-          onPress: () => router.push({ pathname: `/roll/${newRoll.id}` } as any)
-        }
-      ]);
+      Alert.alert(
+        t('createRoll.alerts.success.title'),
+        t('createRoll.alerts.success.message'),
+        [
+          {
+            text: t('common.buttons.ok'),
+            onPress: () => router.push({ pathname: `/roll/${newRoll.id}` } as any)
+          }
+        ]
+      );
     } catch (err) {
       Alert.alert(
-        "Error",
-        err instanceof Error ? err.message : "Failed to create roll"
+        t('createRoll.alerts.error.title'),
+        err instanceof Error ? err.message : t('createRoll.alerts.error.message')
       );
     }
   };
@@ -123,15 +131,17 @@ export default function CreateRollScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={styles.content}>
-            <Text style={styles.title}>Create Film Roll</Text>
-            <Text style={styles.subtitle}>
-              Add a new film roll to your collection
+            <Text style={[styles.title, { color: theme.colors.text }]}>
+              {t('createRoll.title')}
+            </Text>
+            <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>
+              {t('createRoll.subtitle')}
             </Text>
 
             <View style={styles.form}>
               <Input
-                label="Film Brand *"
-                placeholder="e.g., Kodak, Fujifilm, Ilford"
+                label={t('createRoll.form.filmBrand.label')}
+                placeholder={t('createRoll.form.filmBrand.placeholder')}
                 value={formData.filmBrand}
                 onChangeText={(text) => {
                   setFormData({ ...formData, filmBrand: text });
@@ -143,8 +153,8 @@ export default function CreateRollScreen() {
               />
 
               <Input
-                label="Film Model *"
-                placeholder="e.g., Portra 400, Ektar 100"
+                label={t('createRoll.form.filmModel.label')}
+                placeholder={t('createRoll.form.filmModel.placeholder')}
                 value={formData.filmModel}
                 onChangeText={(text) => {
                   setFormData({ ...formData, filmModel: text });
@@ -156,8 +166,8 @@ export default function CreateRollScreen() {
               />
 
               <Input
-                label="ISO *"
-                placeholder="e.g., 100, 200, 400, 800"
+                label={t('createRoll.form.iso.label')}
+                placeholder={t('createRoll.form.iso.placeholder')}
                 value={formData.iso.toString()}
                 onChangeText={(text) => {
                   const iso = Number.parseInt(text) || 0;
@@ -171,8 +181,8 @@ export default function CreateRollScreen() {
               />
 
               <Input
-                label="Total Exposures *"
-                placeholder="e.g., 24, 36"
+                label={t('createRoll.form.totalExposures.label')}
+                placeholder={t('createRoll.form.totalExposures.placeholder')}
                 value={formData.totalExposures.toString()}
                 onChangeText={(text) => {
                   const totalExposures = Number.parseInt(text) || 0;
@@ -186,8 +196,8 @@ export default function CreateRollScreen() {
               />
 
               <Input
-                label="Aperture"
-                placeholder="e.g., f/2.8, f/5.6"
+                label={t('createRoll.form.aperture.label')}
+                placeholder={t('createRoll.form.aperture.placeholder')}
                 value={formData.aperture}
                 onChangeText={(text) => {
                   setFormData({ ...formData, aperture: text });
@@ -195,8 +205,8 @@ export default function CreateRollScreen() {
               />
 
               <Input
-                label="Shutter Speed"
-                placeholder="e.g., 1/125, 1/500"
+                label={t('createRoll.form.shutterSpeed.label')}
+                placeholder={t('createRoll.form.shutterSpeed.placeholder')}
                 value={formData.shutterSpeed}
                 onChangeText={(text) => {
                   setFormData({ ...formData, shutterSpeed: text });
@@ -204,8 +214,8 @@ export default function CreateRollScreen() {
               />
 
               <Input
-                label="Location"
-                placeholder="e.g., New York City"
+                label={t('createRoll.form.location.label')}
+                placeholder={t('createRoll.form.location.placeholder')}
                 value={formData.location}
                 onChangeText={(text) => {
                   setFormData({ ...formData, location: text });
@@ -213,8 +223,8 @@ export default function CreateRollScreen() {
               />
 
               <Input
-                label="Date Loaded"
-                placeholder="e.g., 2026-03-06 or March 6, 2026"
+                label={t('createRoll.form.dateLoaded.label')}
+                placeholder={t('createRoll.form.dateLoaded.placeholder')}
                 value={formData.dateLoaded}
                 onChangeText={(text) => {
                   setFormData({ ...formData, dateLoaded: text });
@@ -222,8 +232,8 @@ export default function CreateRollScreen() {
               />
 
               <Input
-                label="Note"
-                placeholder="Add any notes about this roll"
+                label={t('createRoll.form.note.label')}
+                placeholder={t('createRoll.form.note.placeholder')}
                 value={formData.note}
                 onChangeText={(text) => {
                   setFormData({ ...formData, note: text });
@@ -233,20 +243,22 @@ export default function CreateRollScreen() {
               />
 
               {!!error && (
-                <View style={styles.errorContainer}>
-                  <Text style={styles.errorText}>{error}</Text>
+                <View style={[styles.errorContainer, { backgroundColor: theme.colors.errorBackground }]}>
+                  <Text style={[styles.errorText, { color: theme.colors.error }]}>
+                    {error}
+                  </Text>
                 </View>
               )}
             </View>
 
             <View style={styles.actions}>
               <Button
-                title="Create Roll"
+                title={t('createRoll.buttons.create')}
                 onPress={handleSubmit}
                 style={styles.submitButton}
               />
               <Button
-                title="Cancel"
+                title={t('createRoll.buttons.cancel')}
                 onPress={handleCancel}
                 variant="outline"
                 style={styles.cancelButton}
@@ -275,36 +287,30 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: "700",
-    color: "#000",
     marginBottom: 8
   },
   subtitle: {
     fontSize: 16,
-    color: "#8E8E93",
     marginBottom: 24
   },
   form: {
     marginBottom: 24
   },
   errorContainer: {
-    backgroundColor: "#FFEBEE",
     padding: 12,
     borderRadius: 8,
     marginTop: 8
   },
   errorText: {
     fontSize: 14,
-    color: "#FF3B30",
     textAlign: "center"
   },
   actions: {
     marginBottom: 32
   },
   submitButton: {
-    backgroundColor: "#007AFF",
     marginBottom: 12
   },
   cancelButton: {
-    borderColor: "#8E8E93"
   }
 });

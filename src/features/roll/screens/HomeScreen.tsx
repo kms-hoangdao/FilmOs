@@ -8,9 +8,11 @@ import {
   TouchableOpacity,
   View
 } from "react-native";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../../components/Button";
 import { Card } from "../../../components/Card";
 import { ScreenContainer } from "../../../components/ScreenContainer";
+import { useTheme } from "../../../core/theme";
 import { formatDate } from "../../../utils/date";
 import {
   getPhotoCountByRoll,
@@ -27,6 +29,8 @@ import type { Roll } from "../roll.types";
 export default function HomeScreen() {
   const router = useRouter();
   const { rolls, fetchRolls, isLoading } = useRollStore();
+  const { theme } = useTheme();
+  const { t } = useTranslation();
 
   useEffect(() => {
     fetchRolls();
@@ -43,14 +47,15 @@ export default function HomeScreen() {
   const renderEmptyState = () => (
     <View style={styles.emptyContainer}>
       <View style={styles.emptyContent}>
-        <Text style={styles.emptyIcon}>📷</Text>
-        <Text style={styles.emptyTitle}>No Film Rolls Yet</Text>
-        <Text style={styles.emptyDescription}>
-          Start documenting your analog photography journey by creating your
-          first film roll.
+        <Text style={styles.emptyIcon}>{t('home.empty.icon')}</Text>
+        <Text style={[styles.emptyTitle, { color: theme.colors.text }]}>
+          {t('home.empty.title')}
+        </Text>
+        <Text style={[styles.emptyDescription, { color: theme.colors.textSecondary }]}>
+          {t('home.empty.description')}
         </Text>
         <Button
-          title="Create Your First Roll"
+          title={t('home.empty.button')}
           onPress={handleCreateRoll}
           style={styles.emptyButton}
         />
@@ -70,11 +75,15 @@ export default function HomeScreen() {
         <Card style={styles.rollCard}>
           <View style={styles.rollHeader}>
             <View style={styles.rollTitleContainer}>
-              <Text style={styles.rollBrand}>{item.filmBrand}</Text>
-              <Text style={styles.rollModel}>{item.filmModel}</Text>
+              <Text style={[styles.rollBrand, { color: theme.colors.text }]}>
+                {item.filmBrand}
+              </Text>
+              <Text style={[styles.rollModel, { color: theme.colors.textSecondary }]}>
+                {item.filmModel}
+              </Text>
             </View>
-            <View style={styles.isoBadge}>
-              <Text style={styles.isoText}>ISO {item.iso}</Text>
+            <View style={[styles.isoBadge, { backgroundColor: theme.colors.primary }]}>
+              <Text style={styles.isoText}>{t('home.card.iso', { iso: item.iso })}</Text>
             </View>
           </View>
 
@@ -101,23 +110,29 @@ export default function HomeScreen() {
           )}
 
           {photoCount > 0 && (
-            <View style={styles.photoCountBadge}>
-              <Text style={styles.photoCountText}>
-                📷 {photoCount} {photoCount === 1 ? "photo" : "photos"}
+            <View style={[styles.photoCountBadge, { backgroundColor: theme.colors.surface }]}>
+              <Text style={[styles.photoCountText, { color: theme.colors.textTertiary }]}>
+                📷 {t(`home.card.photo_${photoCount === 1 ? 'one' : 'other'}`, { count: photoCount })}
               </Text>
             </View>
           )}
 
           <View style={styles.rollDetails}>
             <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Exposures:</Text>
-              <Text style={styles.detailValue}>{item.totalExposures}</Text>
+              <Text style={[styles.detailLabel, { color: theme.colors.textSecondary }]}>
+                {t('home.card.exposures')}
+              </Text>
+              <Text style={[styles.detailValue, { color: theme.colors.text }]}>
+                {item.totalExposures}
+              </Text>
             </View>
 
             {!!item.dateLoaded && (
               <View style={styles.detailRow}>
-                <Text style={styles.detailLabel}>Loaded:</Text>
-                <Text style={styles.detailValue}>
+                <Text style={[styles.detailLabel, { color: theme.colors.textSecondary }]}>
+                  {t('home.card.loaded')}
+                </Text>
+                <Text style={[styles.detailValue, { color: theme.colors.text }]}>
                   {formatDate(item.dateLoaded)}
                 </Text>
               </View>
@@ -125,8 +140,10 @@ export default function HomeScreen() {
 
             {!!item.location && (
               <View style={styles.detailRow}>
-                <Text style={styles.detailLabel}>Location:</Text>
-                <Text style={styles.detailValue} numberOfLines={1}>
+                <Text style={[styles.detailLabel, { color: theme.colors.textSecondary }]}>
+                  {t('home.card.location')}
+                </Text>
+                <Text style={[styles.detailValue, { color: theme.colors.text }]} numberOfLines={1}>
                   {item.location}
                 </Text>
               </View>
@@ -134,30 +151,38 @@ export default function HomeScreen() {
 
             {!!item.aperture && (
               <View style={styles.detailRow}>
-                <Text style={styles.detailLabel}>Aperture:</Text>
-                <Text style={styles.detailValue}>{item.aperture}</Text>
+                <Text style={[styles.detailLabel, { color: theme.colors.textSecondary }]}>
+                  {t('home.card.aperture')}
+                </Text>
+                <Text style={[styles.detailValue, { color: theme.colors.text }]}>
+                  {item.aperture}
+                </Text>
               </View>
             )}
 
             {!!item.shutterSpeed && (
               <View style={styles.detailRow}>
-                <Text style={styles.detailLabel}>Shutter:</Text>
-                <Text style={styles.detailValue}>{item.shutterSpeed}</Text>
+                <Text style={[styles.detailLabel, { color: theme.colors.textSecondary }]}>
+                  {t('home.card.shutter')}
+                </Text>
+                <Text style={[styles.detailValue, { color: theme.colors.text }]}>
+                  {item.shutterSpeed}
+                </Text>
               </View>
             )}
           </View>
 
           {!!item.note && (
-            <View style={styles.noteContainer}>
-              <Text style={styles.noteText} numberOfLines={2}>
+            <View style={[styles.noteContainer, { backgroundColor: theme.colors.surface }]}>
+              <Text style={[styles.noteText, { color: theme.colors.textTertiary }]} numberOfLines={2}>
                 {item.note}
               </Text>
             </View>
           )}
 
-          <View style={styles.rollFooter}>
-            <Text style={styles.createdDate}>
-              Created {formatDate(item.createdAt)}
+          <View style={[styles.rollFooter, { borderTopColor: theme.colors.border }]}>
+            <Text style={[styles.createdDate, { color: theme.colors.textSecondary }]}>
+              {t('home.card.created', { date: formatDate(item.createdAt) })}
             </Text>
           </View>
         </Card>
@@ -168,14 +193,16 @@ export default function HomeScreen() {
   const renderHeader = () => (
     <View style={styles.header}>
       <View>
-        <Text style={styles.title}>Film Rolls</Text>
-        <Text style={styles.subtitle}>
-          {rolls.length} {rolls.length === 1 ? "roll" : "rolls"}
+        <Text style={[styles.title, { color: theme.colors.text }]}>
+          {t('home.title')}
+        </Text>
+        <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>
+          {t(`home.subtitle_${rolls.length === 1 ? 'one' : 'other'}`, { count: rolls.length })}
         </Text>
       </View>
       {rolls.length > 0 && (
         <Button
-          title="New Roll"
+          title={t('home.newRoll')}
           onPress={handleCreateRoll}
           style={styles.newButton}
         />
@@ -187,7 +214,9 @@ export default function HomeScreen() {
     return (
       <ScreenContainer>
         <View style={styles.centerContainer}>
-          <Text style={styles.loadingText}>Loading rolls...</Text>
+          <Text style={[styles.loadingText, { color: theme.colors.textSecondary }]}>
+            {t('home.loading')}
+          </Text>
         </View>
       </ScreenContainer>
     );
@@ -223,8 +252,7 @@ const styles = StyleSheet.create({
     alignItems: "center"
   },
   loadingText: {
-    fontSize: 16,
-    color: "#8E8E93"
+    fontSize: 16
   },
   header: {
     flexDirection: "row",
@@ -236,12 +264,10 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: "700",
-    color: "#000000",
     marginBottom: 4
   },
   subtitle: {
-    fontSize: 16,
-    color: "#8E8E93"
+    fontSize: 16
   },
   newButton: {
     paddingVertical: 8,
@@ -285,7 +311,6 @@ const styles = StyleSheet.create({
     fontWeight: "700"
   },
   photoCountBadge: {
-    backgroundColor: "#F2F2F7",
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 8,
@@ -294,7 +319,6 @@ const styles = StyleSheet.create({
   },
   photoCountText: {
     fontSize: 13,
-    color: "#3C3C43",
     fontWeight: "500"
   },
   rollHeader: {
@@ -310,15 +334,12 @@ const styles = StyleSheet.create({
   rollBrand: {
     fontSize: 20,
     fontWeight: "700",
-    color: "#000000",
     marginBottom: 2
   },
   rollModel: {
-    fontSize: 16,
-    color: "#8E8E93"
+    fontSize: 16
   },
   isoBadge: {
-    backgroundColor: "#007AFF",
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 12
@@ -338,35 +359,29 @@ const styles = StyleSheet.create({
   },
   detailLabel: {
     fontSize: 14,
-    color: "#8E8E93",
     flex: 1
   },
   detailValue: {
     fontSize: 14,
-    color: "#000000",
     fontWeight: "500",
     flex: 2,
     textAlign: "right"
   },
   noteContainer: {
-    backgroundColor: "#F2F2F7",
     padding: 12,
     borderRadius: 8,
     marginBottom: 12
   },
   noteText: {
     fontSize: 14,
-    color: "#3C3C43",
     lineHeight: 20
   },
   rollFooter: {
     borderTopWidth: 1,
-    borderTopColor: "#E5E5EA",
     paddingTop: 8
   },
   createdDate: {
-    fontSize: 12,
-    color: "#8E8E93"
+    fontSize: 12
   },
   emptyContainer: {
     flex: 1,
@@ -385,13 +400,11 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 24,
     fontWeight: "700",
-    color: "#000000",
     marginBottom: 12,
     textAlign: "center"
   },
   emptyDescription: {
     fontSize: 16,
-    color: "#8E8E93",
     textAlign: "center",
     lineHeight: 22,
     marginBottom: 32

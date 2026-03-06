@@ -9,7 +9,9 @@ import {
   TouchableOpacity,
   View
 } from "react-native";
+import { useTranslation } from "react-i18next";
 import { ScreenContainer } from "../../../components/ScreenContainer";
+import { useTheme } from "../../../core/theme";
 import { ROLL_LIST } from "../../../core/database/rollList";
 
 interface FilmRoll {
@@ -29,6 +31,8 @@ interface FilmRoll {
 export default function RollListScreen() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
+  const { theme } = useTheme();
+  const { t } = useTranslation();
 
   const handleRollPress = (film: FilmRoll) => {
     router.push({
@@ -52,29 +56,42 @@ export default function RollListScreen() {
 
   const renderRollItem = ({ item }: { item: FilmRoll }) => (
     <TouchableOpacity
-      style={styles.rollCard}
+      style={[styles.rollCard, { 
+        backgroundColor: theme.colors.card,
+        shadowColor: theme.colors.shadow
+      }]}
       onPress={() => handleRollPress(item)}
       activeOpacity={0.7}
     >
       <Image source={{ uri: item.image }} style={styles.filmImage} />
       <View style={styles.rollCardContent}>
-        <Text style={styles.rollTitle}>{item.name}</Text>
+        <Text style={[styles.rollTitle, { color: theme.colors.text }]}>
+          {item.name}
+        </Text>
         <View style={styles.rollDetails}>
-          <Text style={styles.rollDetailText}>ISO {item.iso}</Text>
-          <Text style={styles.separator}>•</Text>
-          <Text style={styles.rollDetailText}>{item.grain} grain</Text>
+          <Text style={[styles.rollDetailText, { color: theme.colors.textSecondary }]}>
+            {t('rollCatalog.card.iso', { iso: item.iso })}
+          </Text>
+          <Text style={[styles.separator, { color: theme.colors.border }]}>•</Text>
+          <Text style={[styles.rollDetailText, { color: theme.colors.textSecondary }]}>
+            {t('rollCatalog.card.grain', { grain: item.grain })}
+          </Text>
         </View>
         <View style={styles.typeContainer}>
           <View style={[styles.typeBadge, getTypeBadgeColor(item.type)]}>
-            <Text style={styles.typeText}>{formatType(item.type)}</Text>
+            <Text style={styles.typeText}>
+              {t(`rollCatalog.card.types.${item.type}`)}
+            </Text>
           </View>
-          <View style={styles.toneBadge}>
-            <Text style={styles.toneText}>{item.colorTone}</Text>
+          <View style={[styles.toneBadge, { backgroundColor: theme.colors.surface }]}>
+            <Text style={[styles.toneText, { color: theme.colors.textTertiary }]}>
+              {item.colorTone}
+            </Text>
           </View>
         </View>
         <View style={styles.tagsContainer}>
           {item.bestFor.map((tag) => (
-            <View key={tag} style={styles.tag}>
+            <View key={tag} style={[styles.tag, { backgroundColor: theme.colors.primary }]}>
               <Text style={styles.tagText}>{tag}</Text>
             </View>
           ))}
@@ -87,17 +104,22 @@ export default function RollListScreen() {
     <ScreenContainer>
       <View style={styles.container}>
         <View style={styles.header}>
-          <Text style={styles.title}>Film Catalog</Text>
-          <Text style={styles.subtitle}>
-            {filteredRolls.length} films available
+          <Text style={[styles.title, { color: theme.colors.text }]}>
+            {t('rollCatalog.title')}
+          </Text>
+          <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>
+            {t(`rollCatalog.subtitle_${filteredRolls.length === 1 ? 'one' : 'other'}`, { count: filteredRolls.length })}
           </Text>
         </View>
 
         <View style={styles.searchContainer}>
           <TextInput
-            style={styles.searchInput}
-            placeholder="Search films..."
-            placeholderTextColor="#C7C7CC"
+            style={[styles.searchInput, { 
+              backgroundColor: theme.colors.surface,
+              color: theme.colors.text
+            }]}
+            placeholder={t('rollCatalog.search.placeholder')}
+            placeholderTextColor={theme.colors.placeholder}
             value={searchQuery}
             onChangeText={setSearchQuery}
             autoCapitalize="none"
@@ -116,13 +138,6 @@ export default function RollListScreen() {
     </ScreenContainer>
   );
 }
-
-const formatType = (type: string): string => {
-  return type
-    .split("_")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-};
 
 const getTypeBadgeColor = (type: string) => {
   switch (type) {
@@ -150,33 +165,27 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: "700",
-    color: "#000",
     marginBottom: 4
   },
   subtitle: {
     fontSize: 16,
-    color: "#8E8E93",
     fontWeight: "500"
   },
   searchContainer: {
     marginBottom: 16
   },
   searchInput: {
-    backgroundColor: "#F2F2F7",
     borderRadius: 10,
     padding: 12,
-    fontSize: 16,
-    color: "#000"
+    fontSize: 16
   },
   listContent: {
     paddingBottom: 16
   },
   rollCard: {
-    backgroundColor: "#FFF",
     borderRadius: 16,
     marginBottom: 12,
     overflow: "hidden",
-    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -193,7 +202,6 @@ const styles = StyleSheet.create({
   rollTitle: {
     fontSize: 20,
     fontWeight: "700",
-    color: "#000",
     marginBottom: 8
   },
   rollDetails: {
@@ -203,12 +211,10 @@ const styles = StyleSheet.create({
   },
   rollDetailText: {
     fontSize: 15,
-    color: "#8E8E93",
     fontWeight: "500"
   },
   separator: {
     fontSize: 14,
-    color: "#C7C7CC",
     marginHorizontal: 8
   },
   typeContainer: {
@@ -245,13 +251,11 @@ const styles = StyleSheet.create({
   toneBadge: {
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 6,
-    backgroundColor: "#F2F2F7"
+    borderRadius: 6
   },
   toneText: {
     fontSize: 12,
-    fontWeight: "500",
-    color: "#666"
+    fontWeight: "500"
   },
   tagsContainer: {
     flexDirection: "row",
@@ -259,7 +263,6 @@ const styles = StyleSheet.create({
     gap: 6
   },
   tag: {
-    backgroundColor: "#007AFF",
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 4

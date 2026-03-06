@@ -11,8 +11,10 @@ import {
   TouchableOpacity,
   View
 } from "react-native";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../../components/Button";
 import { ScreenContainer } from "../../../components/ScreenContainer";
+import { useTheme } from "../../../core/theme";
 import { isPhotoDuplicate } from "../roll.repository";
 import { useRollStore } from "../roll.store";
 
@@ -23,6 +25,8 @@ import { useRollStore } from "../roll.store";
 export default function RollDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const { theme } = useTheme();
+  const { t } = useTranslation();
 
   const {
     selectedRoll,
@@ -50,12 +54,12 @@ export default function RollDetailScreen() {
 
   const handleDeleteRoll = () => {
     Alert.alert(
-      "Delete Roll",
-      "Are you sure you want to delete this roll and all its photos?",
+      t('rollDetail.alerts.deleteRoll.title'),
+      t('rollDetail.alerts.deleteRoll.message'),
       [
-        { text: "Cancel", style: "cancel" },
+        { text: t('rollDetail.alerts.deleteRoll.cancel'), style: "cancel" },
         {
-          text: "Delete",
+          text: t('rollDetail.alerts.deleteRoll.delete'),
           style: "destructive",
           onPress: () => {
             if (id) {
@@ -77,8 +81,8 @@ export default function RollDetailScreen() {
 
     if (!permissionResult.granted) {
       Alert.alert(
-        "Permission Required",
-        "Please grant permission to access your photo library to import photos."
+        t('rollDetail.alerts.permissionRequired.title'),
+        t('rollDetail.alerts.permissionRequired.message')
       );
       return;
     }
@@ -122,41 +126,45 @@ export default function RollDetailScreen() {
       // Show appropriate feedback
       if (importedCount === 0 && duplicateCount > 0) {
         Alert.alert(
-          "No New Photos",
-          `All ${duplicateCount} photo(s) were already in this roll.`
+          t('rollDetail.alerts.noNewPhotos.title'),
+          t(`rollDetail.alerts.noNewPhotos.message_${duplicateCount === 1 ? 'one' : 'other'}`, { count: duplicateCount })
         );
       } else if (importedCount > 0 && duplicateCount > 0) {
         Alert.alert(
-          "Import Complete",
-          `${importedCount} photo(s) imported successfully!\n${duplicateCount} duplicate(s) skipped.`
+          t('rollDetail.alerts.importComplete.title'),
+          t('rollDetail.alerts.importComplete.message', { imported: importedCount, duplicates: duplicateCount })
         );
       } else if (importedCount > 0) {
         Alert.alert(
-          "Success",
-          `${importedCount} photo(s) imported successfully!`
+          t('rollDetail.alerts.importSuccess.title'),
+          t(`rollDetail.alerts.importSuccess.message_${importedCount === 1 ? 'one' : 'other'}`, { count: importedCount })
         );
       }
     }
   };
 
   const handleDeletePhoto = (photoId: string) => {
-    Alert.alert("Delete Photo", "Are you sure you want to delete this photo?", [
-      { text: "Cancel", style: "cancel" },
-      {
-        text: "Delete",
-        style: "destructive",
-        onPress: () => {
-          removePhoto(photoId);
+    Alert.alert(
+      t('rollDetail.alerts.deletePhoto.title'),
+      t('rollDetail.alerts.deletePhoto.message'),
+      [
+        { text: t('rollDetail.alerts.deletePhoto.cancel'), style: "cancel" },
+        {
+          text: t('rollDetail.alerts.deletePhoto.delete'),
+          style: "destructive",
+          onPress: () => {
+            removePhoto(photoId);
+          }
         }
-      }
-    ]);
+      ]
+    );
   };
 
   if (isLoading) {
     return (
       <ScreenContainer>
         <View style={styles.centerContainer}>
-          <ActivityIndicator size="large" color="#007AFF" />
+          <ActivityIndicator size="large" color={theme.colors.primary} />
         </View>
       </ScreenContainer>
     );
@@ -166,8 +174,10 @@ export default function RollDetailScreen() {
     return (
       <ScreenContainer>
         <View style={styles.centerContainer}>
-          <Text style={styles.errorText}>{error}</Text>
-          <Button title="Go Back" onPress={() => router.back()} />
+          <Text style={[styles.errorText, { color: theme.colors.error }]}>
+            {error}
+          </Text>
+          <Button title={t('rollDetail.goBack')} onPress={() => router.back()} />
         </View>
       </ScreenContainer>
     );
@@ -177,8 +187,10 @@ export default function RollDetailScreen() {
     return (
       <ScreenContainer>
         <View style={styles.centerContainer}>
-          <Text style={styles.errorText}>Roll not found</Text>
-          <Button title="Go Back" onPress={() => router.back()} />
+          <Text style={[styles.errorText, { color: theme.colors.error }]}>
+            {t('rollDetail.notFound')}
+          </Text>
+          <Button title={t('rollDetail.goBack')} onPress={() => router.back()} />
         </View>
       </ScreenContainer>
     );
@@ -190,27 +202,50 @@ export default function RollDetailScreen() {
         <View style={styles.container}>
           {/* Roll Details */}
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Roll Information</Text>
-            <View style={styles.card}>
-              <View style={styles.infoRow}>
-                <Text style={styles.label}>Film Brand:</Text>
-                <Text style={styles.value}>{selectedRoll.filmBrand}</Text>
+            <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
+              {t('rollDetail.sections.rollInfo')}
+            </Text>
+            <View style={[styles.card, { 
+              backgroundColor: theme.colors.card,
+              shadowColor: theme.colors.shadow
+            }]}>
+              <View style={[styles.infoRow, { borderBottomColor: theme.colors.border }]}>
+                <Text style={[styles.label, { color: theme.colors.textSecondary }]}>
+                  {t('rollDetail.info.filmBrand')}
+                </Text>
+                <Text style={[styles.value, { color: theme.colors.text }]}>
+                  {selectedRoll.filmBrand}
+                </Text>
               </View>
-              <View style={styles.infoRow}>
-                <Text style={styles.label}>Film Model:</Text>
-                <Text style={styles.value}>{selectedRoll.filmModel}</Text>
+              <View style={[styles.infoRow, { borderBottomColor: theme.colors.border }]}>
+                <Text style={[styles.label, { color: theme.colors.textSecondary }]}>
+                  {t('rollDetail.info.filmModel')}
+                </Text>
+                <Text style={[styles.value, { color: theme.colors.text }]}>
+                  {selectedRoll.filmModel}
+                </Text>
               </View>
-              <View style={styles.infoRow}>
-                <Text style={styles.label}>ISO:</Text>
-                <Text style={styles.value}>{selectedRoll.iso}</Text>
+              <View style={[styles.infoRow, { borderBottomColor: theme.colors.border }]}>
+                <Text style={[styles.label, { color: theme.colors.textSecondary }]}>
+                  {t('rollDetail.info.iso')}
+                </Text>
+                <Text style={[styles.value, { color: theme.colors.text }]}>
+                  {selectedRoll.iso}
+                </Text>
               </View>
-              <View style={styles.infoRow}>
-                <Text style={styles.label}>Total Exposures:</Text>
-                <Text style={styles.value}>{selectedRoll.totalExposures}</Text>
+              <View style={[styles.infoRow, { borderBottomColor: theme.colors.border }]}>
+                <Text style={[styles.label, { color: theme.colors.textSecondary }]}>
+                  {t('rollDetail.info.totalExposures')}
+                </Text>
+                <Text style={[styles.value, { color: theme.colors.text }]}>
+                  {selectedRoll.totalExposures}
+                </Text>
               </View>
-              <View style={styles.infoRow}>
-                <Text style={styles.label}>Photos Imported:</Text>
-                <Text style={styles.value}>
+              <View style={[styles.infoRow, { borderBottomColor: theme.colors.border }]}>
+                <Text style={[styles.label, { color: theme.colors.textSecondary }]}>
+                  {t('rollDetail.info.photosImported')}
+                </Text>
+                <Text style={[styles.value, { color: theme.colors.text }]}>
                   {photos.length} / {selectedRoll.totalExposures}
                 </Text>
               </View>
@@ -220,18 +255,19 @@ export default function RollDetailScreen() {
           {/* Photos Section */}
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>Photos ({photos.length})</Text>
+              <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
+                {t('rollDetail.sections.photos', { count: photos.length })}
+              </Text>
               <Button
-                title="Import Photos"
+                title={t('rollDetail.photos.importButton')}
                 onPress={handleImportPhoto}
                 style={styles.importButton}
               />
             </View>
             {photos.length === 0 ? (
-              <View style={styles.emptyContainer}>
-                <Text style={styles.emptyText}>
-                  No photos yet. Tap "Import Photos" to add photos from your
-                  gallery.
+              <View style={[styles.emptyContainer, { backgroundColor: theme.colors.card }]}>
+                <Text style={[styles.emptyText, { color: theme.colors.textSecondary }]}>
+                  {t('rollDetail.photos.empty')}
                 </Text>
               </View>
             ) : (
@@ -258,7 +294,7 @@ export default function RollDetailScreen() {
           {/* Actions */}
           <View style={styles.actionsSection}>
             <Button
-              title="Delete Roll"
+              title={t('rollDetail.photos.deleteButton')}
               onPress={handleDeleteRoll}
               style={[styles.actionButton, styles.deleteRollButton]}
             />
@@ -293,19 +329,15 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 20,
-    fontWeight: "600",
-    color: "#000"
+    fontWeight: "600"
   },
   importButton: {
     paddingVertical: 8,
-    paddingHorizontal: 16,
-    backgroundColor: "#007AFF"
+    paddingHorizontal: 16
   },
   card: {
-    backgroundColor: "#FFF",
     borderRadius: 12,
     padding: 16,
-    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -315,17 +347,14 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     paddingVertical: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: "#F2F2F7"
+    borderBottomWidth: 1
   },
   label: {
     fontSize: 16,
-    color: "#8E8E93",
     fontWeight: "500"
   },
   value: {
     fontSize: 16,
-    color: "#000",
     fontWeight: "600"
   },
   photoGrid: {
@@ -362,18 +391,15 @@ const styles = StyleSheet.create({
     fontWeight: "700"
   },
   emptyContainer: {
-    backgroundColor: "#FFF",
     borderRadius: 12,
     padding: 32,
     alignItems: "center"
   },
   emptyText: {
-    fontSize: 16,
-    color: "#8E8E93"
+    fontSize: 16
   },
   errorText: {
     fontSize: 16,
-    color: "#FF3B30",
     marginBottom: 16,
     textAlign: "center"
   },

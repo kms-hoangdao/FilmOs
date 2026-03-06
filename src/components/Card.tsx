@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet, View, ViewProps } from "react-native";
 import { useTheme } from "../core/theme";
 
-const SHADOW_COLOR_LIGHT = '#000000';
+const SHADOW_COLOR_LIGHT = "#000000";
 const SHADOW_OPACITY_DARK = 0.3;
 const SHADOW_OPACITY_LIGHT = 0.1;
 const BORDER_WIDTH_DARK = 1;
