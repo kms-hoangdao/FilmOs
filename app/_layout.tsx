@@ -1,8 +1,8 @@
 import { Stack } from "expo-router";
 import { useEffect } from "react";
 import { runMigrations } from "../src/core/database/migrations";
-import { ThemeProvider } from "../src/core/theme";
 import "../src/core/i18n/i18n.config";
+import { ThemeProvider } from "../src/core/theme";
 
 export default function RootLayout() {
   useEffect(() => {

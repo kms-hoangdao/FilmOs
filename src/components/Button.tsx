@@ -5,6 +5,10 @@ import {
     TouchableOpacity,
     TouchableOpacityProps
 } from "react-native";
+import { useTheme } from "../core/theme";
+
+const BUTTON_TEXT_COLOR_ON_PRIMARY = '#FFFFFF';
+const BUTTON_BACKGROUND_TRANSPARENT = 'transparent';
 
 interface ButtonProps extends TouchableOpacityProps {
   title: string;
@@ -17,12 +21,43 @@ export const Button: React.FC<ButtonProps> = ({
   style,
   ...props
 }) => {
+  const { theme } = useTheme();
+
+  const getButtonStyle = () => {
+    switch (variant) {
+      case "primary":
+        return { backgroundColor: theme.colors.primary };
+      case "secondary":
+        return { backgroundColor: theme.colors.secondary };
+      case "outline":
+        return {
+          backgroundColor: BUTTON_BACKGROUND_TRANSPARENT,
+          borderWidth: 1,
+          borderColor: theme.colors.primary
+        };
+      default:
+        return { backgroundColor: theme.colors.primary };
+    }
+  };
+
+  const getTextStyle = () => {
+    switch (variant) {
+      case "primary":
+      case "secondary":
+        return { color: theme.isDark ? theme.colors.text : BUTTON_TEXT_COLOR_ON_PRIMARY };
+      case "outline":
+        return { color: theme.colors.primary };
+      default:
+        return { color: theme.isDark ? theme.colors.text : BUTTON_TEXT_COLOR_ON_PRIMARY };
+    }
+  };
+
   return (
     <TouchableOpacity
-      style={[styles.button, styles[variant], style]}
+      style={[styles.button, getButtonStyle(), style]}
       {...props}
     >
-      <Text style={[styles.text, styles[`${variant}Text`]]}>{title}</Text>
+      <Text style={[styles.text, getTextStyle()]}>{title}</Text>
     </TouchableOpacity>
   );
 };
@@ -35,28 +70,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center"
   },
-  primary: {
-    backgroundColor: "#007AFF"
-  },
-  secondary: {
-    backgroundColor: "#8E8E93"
-  },
-  outline: {
-    backgroundColor: "transparent",
-    borderWidth: 1,
-    borderColor: "#007AFF"
-  },
   text: {
     fontSize: 16,
     fontWeight: "600"
-  },
-  primaryText: {
-    color: "#FFFFFF"
-  },
-  secondaryText: {
-    color: "#FFFFFF"
-  },
-  outlineText: {
-    color: "#007AFF"
   }
 });
