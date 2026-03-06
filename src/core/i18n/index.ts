@@ -1,7 +1,6 @@
-export { i18n, AVAILABLE_LANGUAGES } from './i18n.config';
-export type { Language } from './i18n.config';
+export { AVAILABLE_LANGUAGES, i18n } from "./i18n.config";
+export type { Language } from "./i18n.config";
 export {
-  saveLanguagePreference,
-  getLanguagePreference,
-  clearLanguagePreference
-} from './language.storage';
+    clearLanguagePreference, getLanguagePreference, saveLanguagePreference
+} from "./language.storage";
+
