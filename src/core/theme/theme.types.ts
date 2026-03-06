@@ -1,7 +1,7 @@
 export enum ThemeMode {
-  LIGHT = 'light',
-  DARK = 'dark',
-  AUTO = 'auto'
+  LIGHT = "light",
+  DARK = "dark",
+  AUTO = "auto"
 }
 
 export interface ThemeColors {
@@ -48,10 +48,10 @@ export interface ThemeTypography {
     xxxl: number;
   };
   fontWeight: {
-    regular: '400';
-    medium: '500';
-    semiBold: '600';
-    bold: '700';
+    regular: "400";
+    medium: "500";
+    semiBold: "600";
+    bold: "700";
   };
   lineHeight: {
     tight: number;

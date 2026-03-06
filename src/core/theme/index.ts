@@ -1,12 +1,19 @@
 export type {
-  Theme,
-  ThemeColors,
-  ThemeSpacing,
-  ThemeTypography,
-  ThemeBorderRadius,
-  ThemeShadow,
-} from './theme.types';
+    Theme, ThemeBorderRadius, ThemeColors, ThemeShadow, ThemeSpacing,
+    ThemeTypography
+} from "./theme.types";
 
-export { ThemeMode } from './theme.types';
+export { ThemeMode } from "./theme.types";
 
-export { lightTheme, darkTheme, getTheme } from './themes';
+export { darkTheme, getTheme, lightTheme } from "./themes";
+
+export { ThemeProvider, useTheme } from "./ThemeContext";
+export type { ThemeContextValue } from "./ThemeContext";
+
+export {
+    saveThemePreference,
+    getThemePreference,
+    saveDarkModeEnabled,
+    getDarkModeEnabled
+} from "./theme.storage";
+
