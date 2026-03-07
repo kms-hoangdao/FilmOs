@@ -88,11 +88,11 @@ export const runMigrations = () => {
     // Migration: Add date_loaded column to rolls table if it doesn't exist
     try {
       const rollsTableInfo = db.getAllSync(`PRAGMA table_info(rolls)`);
-      const hasDateLoaded = (rollsTableInfo as any[]).some(
+      const hasShottingTime = (rollsTableInfo as any[]).some(
         (col: any) => col.name === "date_loaded"
       );
 
-      if (!hasDateLoaded) {
+      if (!hasShottingTime) {
         console.log("Adding date_loaded column to rolls table...");
         db.execSync(`ALTER TABLE rolls ADD COLUMN date_loaded TEXT;`);
         console.log("date_loaded column added successfully");

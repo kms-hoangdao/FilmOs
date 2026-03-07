@@ -20,7 +20,8 @@
       "location": "Địa điểm:",
       "aperture": "Khẩu độ:",
       "shutter": "Tốc độ:",
-      "created": "Tạo lúc {{date}}"
+      "created": "Tạo lúc {{date}}",
+      "importPhoto": "Nhập Ảnh"
     }
   },
   "createRoll": {
@@ -54,8 +55,8 @@
         "label": "Địa Điểm",
         "placeholder": "vd: Hà Nội"
       },
-      "dateLoaded": {
-        "label": "Ngày Lắp Phim",
+      "shottingTime": {
+        "label": "Thời Điểm Chụp",
         "placeholder": "vd: 2026-03-06 hoặc 6 tháng 3, 2026"
       },
       "note": {
@@ -84,6 +85,14 @@
     "goBack": "Quay Lại",
     "back": "Quay Lại",
     "add": "Thêm",
+    "location": "Địa điểm",
+    "aperture": "Khẩu độ",
+    "shutterSpeed": "Tốc độ màn trập",
+    "created": "Ngày tạo",
+    "note": "Ghi chú",
+    "photos": "Ảnh",
+    "photosCount_one": "{{count}} ảnh",
+    "photosCount_other": "{{count}} ảnh",
     "sections": {
       "rollInfo": "Thông Tin Cuộn Phim",
       "photos": "Ảnh ({{count}})"

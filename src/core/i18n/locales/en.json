@@ -20,7 +20,8 @@
       "location": "Location:",
       "aperture": "Aperture:",
       "shutter": "Shutter:",
-      "created": "Created {{date}}"
+      "created": "Created {{date}}",
+      "importPhoto": "Import Photos"
     }
   },
   "createRoll": {
@@ -54,9 +55,9 @@
         "label": "Location",
         "placeholder": "e.g., New York City"
       },
-      "dateLoaded": {
-        "label": "Date Loaded",
-        "placeholder": "e.g., 2026-03-06 or March 6, 2026"
+      "shottingTime": {
+        "label": "Shooting Time",
+        "placeholder": "Shotting time"
       },
       "note": {
         "label": "Note",
@@ -84,6 +85,14 @@
     "goBack": "Go Back",
     "back": "Back",
     "add": "Add",
+    "location": "Location",
+    "aperture": "Aperture",
+    "shutterSpeed": "Shutter Speed",
+    "created": "Created",
+    "note": "Note",
+    "photos": "Photos",
+    "photosCount_one": "{{count}} photo",
+    "photosCount_other": "{{count}} photos",
     "sections": {
       "rollInfo": "Roll Information",
       "photos": "Photos ({{count}})"

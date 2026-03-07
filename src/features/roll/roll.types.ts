@@ -15,11 +15,10 @@ export interface Roll {
   id: string;
   name: string;
   iso: number;
-  totalExposures: number;
   aperture: string | null;
   shutterSpeed: string | null;
   location: string | null;
-  dateLoaded: string | null;
+  shottingTime: string | null;
   note: string | null;
   photos?: Photo[];
   createdAt: string;
@@ -32,11 +31,10 @@ export interface Roll {
 export interface CreateRollInput {
   name: string;
   iso: number;
-  totalExposures: number;
   aperture?: string;
   shutterSpeed?: string;
   location?: string;
-  dateLoaded?: string;
+  shottingTime?: string;
   note?: string;
 }
 
@@ -46,10 +44,9 @@ export interface CreateRollInput {
 export interface UpdateRollInput {
   name?: string;
   iso?: number;
-  totalExposures?: number;
   aperture?: string;
   shutterSpeed?: string;
   location?: string;
-  dateLoaded?: string;
+  shottingTime?: string;
   note?: string;
 }

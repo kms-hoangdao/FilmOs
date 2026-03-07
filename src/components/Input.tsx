@@ -1,12 +1,19 @@
 import React from "react";
 import {
-    StyleSheet,
-    Text,
-    TextInput,
-    TextInputProps,
-    View
+  StyleSheet,
+  Text,
+  TextInput,
+  TextInputProps,
+  View
 } from "react-native";
-import { useTheme } from "../core/theme";
+import {
+  BORDER_RADIUS,
+  BORDER_WIDTH,
+  FONT_SIZE,
+  FONT_WEIGHT,
+  SPACING,
+  useTheme
+} from "../core/theme";
 
 interface InputProps extends TextInputProps {
   label?: string;
@@ -17,6 +24,7 @@ export const Input: React.FC<InputProps> = ({
   label,
   error,
   style,
+  editable = true,
   ...props
 }) => {
   const { theme } = useTheme();
@@ -36,9 +44,13 @@ export const Input: React.FC<InputProps> = ({
             borderColor: error ? theme.colors.error : theme.colors.border,
             color: theme.colors.text
           },
+          !editable && {
+            opacity: 0.6
+          },
           style
         ]}
         placeholderTextColor={theme.colors.placeholder}
+        editable={editable}
         {...props}
       />
       {error && (
@@ -52,22 +64,22 @@ export const Input: React.FC<InputProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: 16
+    marginBottom: SPACING.LG
   },
   label: {
-    fontSize: 14,
-    fontWeight: "500",
-    marginBottom: 8
+    fontSize: FONT_SIZE.MD,
+    fontWeight: FONT_WEIGHT.MEDIUM,
+    marginBottom: SPACING.SM
   },
   input: {
-    borderWidth: 1,
-    borderRadius: 8,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    fontSize: 16
+    borderWidth: BORDER_WIDTH.DEFAULT,
+    borderRadius: BORDER_RADIUS.SM,
+    paddingVertical: SPACING.MD,
+    paddingHorizontal: SPACING.LG,
+    fontSize: FONT_SIZE.LG
   },
   error: {
-    fontSize: 12,
-    marginTop: 4
+    fontSize: FONT_SIZE.SM,
+    marginTop: SPACING.XS
   }
 });

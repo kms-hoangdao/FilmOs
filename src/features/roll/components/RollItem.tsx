@@ -8,9 +8,17 @@ import {
   useWindowDimensions,
   View
 } from "react-native";
+import { Button } from "../../../components/Button";
 import { Card } from "../../../components/Card";
-import { useTheme } from "../../../core/theme";
+import {
+  BORDER_RADIUS,
+  FONT_SIZE,
+  FONT_WEIGHT,
+  SPACING,
+  useTheme
+} from "../../../core/theme";
 import { formatDate } from "../../../utils/date";
+import { useImportPhotos } from "../hooks/useImportPhotos";
 import {
   getPhotoCountByRoll,
   getPhotoPreviewsByRoll
@@ -18,15 +26,17 @@ import {
 import type { Roll } from "../roll.types";
 
 interface RollItemProps {
-  roll: Roll;
-  onPress: (roll: Roll) => void;
+  readonly roll: Roll;
+  readonly onPress: (roll: Roll) => void;
+  readonly onPhotosImported?: () => void;
 }
 
-export function RollItem({ roll, onPress }: RollItemProps) {
+export function RollItem({ roll, onPress, onPhotosImported }: RollItemProps) {
   const { theme } = useTheme();
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
   const MAX_IMAGE_PREVIEW = 4;
+  const { importPhotos } = useImportPhotos();
 
   const photoCount = getPhotoCountByRoll(roll.id);
   const photosPreviews = getPhotoPreviewsByRoll(roll.id, MAX_IMAGE_PREVIEW);
@@ -35,6 +45,14 @@ export function RollItem({ roll, onPress }: RollItemProps) {
   const containerWidth = width - 32 - 32; // 32 for card margins, 32 for card padding (16 * 2)
   const spacing = 6; // 2px * 3 gaps between 4 photos
   const photoSize = (containerWidth - spacing) / MAX_IMAGE_PREVIEW;
+
+  const handleImportPhoto = async () => {
+    const importedCount = await importPhotos(roll.id);
+
+    if (importedCount > 0) {
+      onPhotosImported?.();
+    }
+  };
 
   return (
     <TouchableOpacity onPress={() => onPress(roll)} activeOpacity={0.7}>
@@ -89,19 +107,23 @@ export function RollItem({ roll, onPress }: RollItemProps) {
           </View>
         )}
 
-        {photoCount > 0 && (
-          <View>
-            <Text
-              style={[
-                styles.photoCountText,
-                { color: theme.colors.textTertiary }
-              ]}
-            >
-              {t(`home.card.photo_${photoCount === 1 ? "one" : "other"}`, {
-                count: photoCount
-              })}
-            </Text>
-          </View>
+        {photoCount === 0 ? (
+          <Button
+            title={t("home.card.importPhoto")}
+            variant="outline"
+            onPress={handleImportPhoto}
+          />
+        ) : (
+          <Text
+            style={[
+              styles.photoCountText,
+              { color: theme.colors.textTertiary }
+            ]}
+          >
+            {t(`home.card.photo_${photoCount === 1 ? "one" : "other"}`, {
+              count: photoCount
+            })}
+          </Text>
         )}
       </Card>
     </TouchableOpacity>
@@ -110,13 +132,13 @@ export function RollItem({ roll, onPress }: RollItemProps) {
 
 const styles = StyleSheet.create({
   rollCard: {
-    marginHorizontal: 16,
-    marginBottom: 16
+    marginHorizontal: SPACING.LG,
+    marginBottom: SPACING.LG
   },
   photoPreviewContainer: {
     flexDirection: "row",
-    marginBottom: 12,
-    borderRadius: 8,
+    marginBottom: SPACING.MD,
+    borderRadius: BORDER_RADIUS.SM,
     overflow: "hidden"
   },
   photoPreview: {
@@ -127,30 +149,30 @@ const styles = StyleSheet.create({
   },
   photoCountText: {
     fontSize: 13,
-    fontWeight: "500"
+    fontWeight: FONT_WEIGHT.MEDIUM
   },
   rollHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-start",
-    marginBottom: 12,
-    gap: 12
+    marginBottom: SPACING.MD,
+    gap: SPACING.MD
   },
   rollTitleContainer: {
     flex: 1,
-    marginRight: 12
+    marginRight: SPACING.MD
   },
   rollName: {
-    fontSize: 20,
-    fontWeight: "700",
+    fontSize: FONT_SIZE.XL,
+    fontWeight: FONT_WEIGHT.BOLD,
     marginBottom: 2
   },
   location: {
     fontSize: 13,
-    fontWeight: "400",
+    fontWeight: FONT_WEIGHT.REGULAR,
     flex: 2
   },
   createdDate: {
-    fontSize: 12
+    fontSize: FONT_SIZE.SM
   }
 });

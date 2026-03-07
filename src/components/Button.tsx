@@ -1,11 +1,18 @@
 import React from "react";
 import {
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    TouchableOpacityProps
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  TouchableOpacityProps
 } from "react-native";
-import { useTheme } from "../core/theme";
+import {
+  BORDER_RADIUS,
+  BORDER_WIDTH,
+  FONT_SIZE,
+  FONT_WEIGHT,
+  SPACING,
+  useTheme
+} from "../core/theme";
 
 const BUTTON_TEXT_COLOR_ON_PRIMARY = "#FFFFFF";
 const BUTTON_BACKGROUND_TRANSPARENT = "transparent";
@@ -32,7 +39,7 @@ export const Button: React.FC<ButtonProps> = ({
       case "outline":
         return {
           backgroundColor: BUTTON_BACKGROUND_TRANSPARENT,
-          borderWidth: 1,
+          borderWidth: BORDER_WIDTH.DEFAULT,
           borderColor: theme.colors.primary
         };
       default:
@@ -41,19 +48,12 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const getTextStyle = () => {
-    switch (variant) {
-      case "primary":
-      case "secondary":
-        return {
-          color: theme.isDark ? theme.colors.text : BUTTON_TEXT_COLOR_ON_PRIMARY
-        };
-      case "outline":
-        return { color: theme.colors.primary };
-      default:
-        return {
-          color: theme.isDark ? theme.colors.text : BUTTON_TEXT_COLOR_ON_PRIMARY
-        };
+    if (variant === "outline") {
+      return { color: theme.colors.primary };
     }
+    return {
+      color: theme.isDark ? theme.colors.text : BUTTON_TEXT_COLOR_ON_PRIMARY
+    };
   };
 
   return (
@@ -68,14 +68,14 @@ export const Button: React.FC<ButtonProps> = ({
 
 const styles = StyleSheet.create({
   button: {
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 8,
+    paddingVertical: SPACING.MD,
+    paddingHorizontal: SPACING.XL,
+    borderRadius: BORDER_RADIUS.SM,
     alignItems: "center",
     justifyContent: "center"
   },
   text: {
-    fontSize: 16,
-    fontWeight: "600"
+    fontSize: FONT_SIZE.LG,
+    fontWeight: FONT_WEIGHT.SEMIBOLD
   }
 });

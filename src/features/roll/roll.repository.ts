@@ -22,28 +22,26 @@ export const createRoll = (input: CreateRollInput): Roll => {
     id: String(uuid.v4()),
     name: input.name,
     iso: input.iso,
-    totalExposures: input.totalExposures,
     aperture: input.aperture || null,
     shutterSpeed: input.shutterSpeed || null,
     location: input.location || null,
-    dateLoaded: input.dateLoaded || null,
+    shottingTime: input.shottingTime || null,
     note: input.note || null,
     createdAt: now,
     updatedAt: now
   };
 
   db.runSync(
-    `INSERT INTO rolls (id, name, iso, total_exposures, aperture, shutter_speed, location, date_loaded, note, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO rolls (id, name, iso, aperture, shutter_speed, location, date_loaded, note, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       roll.id,
       roll.name,
       roll.iso,
-      roll.totalExposures,
       roll.aperture,
       roll.shutterSpeed,
       roll.location,
-      roll.dateLoaded,
+      roll.shottingTime,
       roll.note,
       roll.createdAt,
       roll.updatedAt
@@ -103,16 +101,15 @@ export const updateRoll = (id: string, input: UpdateRollInput): Roll | null => {
 
   db.runSync(
     `UPDATE rolls 
-     SET name = ?, iso = ?, total_exposures = ?, aperture = ?, shutter_speed = ?, location = ?, date_loaded = ?, note = ?, updated_at = ?
+     SET name = ?, iso = ?, aperture = ?, shutter_speed = ?, location = ?, date_loaded = ?, note = ?, updated_at = ?
      WHERE id = ?`,
     [
       updatedRoll.name,
       updatedRoll.iso,
-      updatedRoll.totalExposures,
       updatedRoll.aperture,
       updatedRoll.shutterSpeed,
       updatedRoll.location,
-      updatedRoll.dateLoaded,
+      updatedRoll.shottingTime,
       updatedRoll.note,
       updatedRoll.updatedAt,
       id
@@ -130,11 +127,10 @@ const mapRowToRoll = (row: any): Roll => ({
   id: row.id,
   name: row.name,
   iso: row.iso,
-  totalExposures: row.total_exposures,
   aperture: row.aperture,
   shutterSpeed: row.shutter_speed,
   location: row.location,
-  dateLoaded: row.date_loaded,
+  shottingTime: row.date_loaded,
   note: row.note,
   createdAt: row.created_at,
   updatedAt: row.updated_at

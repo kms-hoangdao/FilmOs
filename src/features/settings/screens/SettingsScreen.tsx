@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ScrollView,
@@ -7,54 +7,19 @@ import {
   TouchableOpacity,
   View
 } from "react-native";
+import { Card } from "../../../components/Card";
 import { ScreenContainer } from "../../../components/ScreenContainer";
 import { saveLanguagePreference } from "../../../core/i18n/language.storage";
-import { useTheme } from "../../../core/theme";
-import { ThemeMode } from "../../../core/theme/theme.types";
-
-const SPACING = {
-  XS: 4,
-  SM: 8,
-  MD: 12,
-  LG: 16,
-  XL: 24
-} as const;
-
-const FONT_SIZE = {
-  SM: 12,
-  MD: 14,
-  LG: 16,
-  XL: 20
-} as const;
-
-const FONT_WEIGHT = {
-  MEDIUM: "500",
-  SEMIBOLD: "600"
-} as const;
-
-const BORDER_RADIUS = {
-  SM: 8,
-  MD: 12
-} as const;
-
-const SHADOW = {
-  OFFSET_WIDTH: 0,
-  OFFSET_HEIGHT: 2,
-  OPACITY_LIGHT: 0.1,
-  OPACITY_DARK: 0.3,
-  RADIUS: 4,
-  ELEVATION: 3
-} as const;
-
-const BORDER_WIDTH = {
-  DEFAULT: 1,
-  THICK: 2
-} as const;
-
-const COLOR_SWATCH = {
-  WIDTH: 40,
-  HEIGHT: 24
-} as const;
+import {
+  BORDER_RADIUS,
+  BORDER_WIDTH,
+  COLOR_SWATCH,
+  FONT_SIZE,
+  FONT_WEIGHT,
+  SPACING,
+  ThemeMode,
+  useTheme
+} from "../../../core/theme";
 
 const LANGUAGE_CODE = {
   ENGLISH: "en",
@@ -66,21 +31,34 @@ const LANGUAGE_DISPLAY = {
   [LANGUAGE_CODE.VIETNAMESE]: "Tiếng Việt"
 } as const;
 
+const THEME_OPTIONS = [
+  { value: ThemeMode.LIGHT, label: "Light", icon: "☀️" },
+  { value: ThemeMode.DARK, label: "Dark", icon: "🌙" },
+  { value: ThemeMode.AUTO, label: "Auto", icon: "🔄" }
+] as const;
+
 /**
  * SettingsScreen
  * App settings and configuration
  */
 export default function SettingsScreen() {
-  const { theme, themeMode, setThemeMode, isDark } = useTheme();
+  const { theme, themeMode, setThemeMode } = useTheme();
   const { t, i18n } = useTranslation();
+  const [isThemeDropdownOpen, setIsThemeDropdownOpen] = useState(false);
 
   const handleThemeModeChange = (mode: ThemeMode) => {
     setThemeMode(mode);
+    setIsThemeDropdownOpen(false);
   };
 
   const handleLanguageChange = async (lang: string) => {
     await i18n.changeLanguage(lang);
     await saveLanguagePreference(lang);
+  };
+
+  const getThemeLabel = (mode: ThemeMode) => {
+    const option = THEME_OPTIONS.find((opt) => opt.value === mode);
+    return option ? `${option.icon} ${option.label}` : mode;
   };
 
   const styles = StyleSheet.create({
@@ -97,19 +75,7 @@ export default function SettingsScreen() {
       marginBottom: SPACING.MD,
       color: theme.colors.text
     },
-    card: {
-      backgroundColor: theme.colors.card,
-      borderRadius: BORDER_RADIUS.MD,
-      padding: SPACING.LG,
-      shadowColor: theme.colors.shadow,
-      shadowOffset: {
-        width: SHADOW.OFFSET_WIDTH,
-        height: SHADOW.OFFSET_HEIGHT
-      },
-      shadowOpacity: isDark ? SHADOW.OPACITY_DARK : SHADOW.OPACITY_LIGHT,
-      shadowRadius: SHADOW.RADIUS,
-      elevation: SHADOW.ELEVATION
-    },
+
     infoRow: {
       flexDirection: "row",
       justifyContent: "space-between",
@@ -206,6 +172,63 @@ export default function SettingsScreen() {
       borderRadius: SPACING.XS,
       borderWidth: BORDER_WIDTH.DEFAULT,
       borderColor: theme.colors.border
+    },
+    dropdown: {
+      marginTop: SPACING.SM,
+      borderWidth: BORDER_WIDTH.DEFAULT,
+      borderColor: theme.colors.border,
+      borderRadius: BORDER_RADIUS.SM,
+      backgroundColor: theme.colors.surface,
+      position: "relative"
+    },
+    dropdownButton: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      paddingHorizontal: SPACING.LG,
+      paddingVertical: SPACING.MD,
+      backgroundColor: theme.colors.surface
+    },
+    dropdownButtonText: {
+      fontSize: FONT_SIZE.MD,
+      color: theme.colors.text,
+      fontWeight: FONT_WEIGHT.MEDIUM
+    },
+    dropdownArrow: {
+      fontSize: FONT_SIZE.LG,
+      color: theme.colors.textSecondary
+    },
+    dropdownMenu: {
+      marginTop: SPACING.XS
+    },
+    dropdownMenuItem: {
+      flexDirection: "row",
+      alignItems: "center",
+      paddingHorizontal: SPACING.LG,
+      paddingVertical: SPACING.MD,
+      borderBottomWidth: BORDER_WIDTH.DEFAULT,
+      borderBottomColor: theme.colors.borderLight
+    },
+    dropdownMenuItemLast: {
+      borderBottomWidth: 0
+    },
+    dropdownMenuItemActive: {
+      backgroundColor: theme.colors.primary + "20"
+    },
+    dropdownMenuItemText: {
+      fontSize: FONT_SIZE.MD,
+      color: theme.colors.text,
+      fontWeight: FONT_WEIGHT.MEDIUM,
+      marginLeft: SPACING.SM
+    },
+    dropdownMenuItemTextActive: {
+      color: theme.colors.primary,
+      fontWeight: FONT_WEIGHT.SEMIBOLD
+    },
+    dropdownCheckmark: {
+      marginLeft: "auto",
+      fontSize: FONT_SIZE.LG,
+      color: theme.colors.primary
     }
   });
 
@@ -217,104 +240,65 @@ export default function SettingsScreen() {
           <Text style={styles.sectionTitle}>
             {t("settings.sections.appearance.title")}
           </Text>
-          <View style={styles.card}>
-            <View style={[styles.infoRow, { borderBottomWidth: 0 }]}>
-              <Text style={styles.label}>
-                {t("settings.sections.appearance.theme")}
-              </Text>
-            </View>
-            <View style={styles.optionsContainer}>
+          <Card>
+            <Text style={styles.label}>
+              {t("settings.sections.appearance.theme")}
+            </Text>
+
+            {/* Theme Dropdown */}
+            <View style={styles.dropdown}>
               <TouchableOpacity
-                style={[
-                  styles.optionButton,
-                  themeMode === ThemeMode.LIGHT && styles.optionButtonActive
-                ]}
-                onPress={() => handleThemeModeChange(ThemeMode.LIGHT)}
+                style={styles.dropdownButton}
+                onPress={() => setIsThemeDropdownOpen(!isThemeDropdownOpen)}
               >
-                <Text
-                  style={[
-                    styles.optionText,
-                    themeMode === ThemeMode.LIGHT && styles.optionTextActive
-                  ]}
-                >
-                  {t("settings.sections.appearance.themeOptions.light")}
+                <Text style={styles.dropdownButtonText}>
+                  {getThemeLabel(themeMode)}
                 </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[
-                  styles.optionButton,
-                  themeMode === ThemeMode.DARK && styles.optionButtonActive
-                ]}
-                onPress={() => handleThemeModeChange(ThemeMode.DARK)}
-              >
-                <Text
-                  style={[
-                    styles.optionText,
-                    themeMode === ThemeMode.DARK && styles.optionTextActive
-                  ]}
-                >
-                  {t("settings.sections.appearance.themeOptions.dark")}
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[
-                  styles.optionButton,
-                  themeMode === ThemeMode.AUTO && styles.optionButtonActive
-                ]}
-                onPress={() => handleThemeModeChange(ThemeMode.AUTO)}
-              >
-                <Text
-                  style={[
-                    styles.optionText,
-                    themeMode === ThemeMode.AUTO && styles.optionTextActive
-                  ]}
-                >
-                  {t("settings.sections.appearance.themeOptions.auto")}
+                <Text style={styles.dropdownArrow}>
+                  {isThemeDropdownOpen ? "▲" : "▼"}
                 </Text>
               </TouchableOpacity>
             </View>
 
-            {/* Theme Preview */}
-            <View style={styles.themePreview}>
-              <Text style={styles.previewTitle}>Theme Colors</Text>
-              <View style={styles.colorRow}>
-                <Text style={styles.colorLabel}>Primary</Text>
-                <View
-                  style={[
-                    styles.colorSwatch,
-                    { backgroundColor: theme.colors.primary }
-                  ]}
-                />
-              </View>
-              <View style={styles.colorRow}>
-                <Text style={styles.colorLabel}>Background</Text>
-                <View
-                  style={[
-                    styles.colorSwatch,
-                    { backgroundColor: theme.colors.background }
-                  ]}
-                />
-              </View>
-              <View style={styles.colorRow}>
-                <Text style={styles.colorLabel}>Card</Text>
-                <View
-                  style={[
-                    styles.colorSwatch,
-                    { backgroundColor: theme.colors.card }
-                  ]}
-                />
-              </View>
-              <View style={styles.colorRow}>
-                <Text style={styles.colorLabel}>Text</Text>
-                <View
-                  style={[
-                    styles.colorSwatch,
-                    { backgroundColor: theme.colors.text }
-                  ]}
-                />
-              </View>
-            </View>
-          </View>
+            {/* Theme Dropdown Options */}
+            {isThemeDropdownOpen && (
+              <Card
+                padding="none"
+                radius="sm"
+                shadow="lg"
+                style={styles.dropdownMenu}
+                showBorder
+              >
+                {THEME_OPTIONS.map((option, index) => (
+                  <TouchableOpacity
+                    key={option.value}
+                    style={[
+                      styles.dropdownMenuItem,
+                      index === THEME_OPTIONS.length - 1 &&
+                        styles.dropdownMenuItemLast,
+                      themeMode === option.value &&
+                        styles.dropdownMenuItemActive
+                    ]}
+                    onPress={() => handleThemeModeChange(option.value)}
+                  >
+                    <Text style={styles.dropdownButtonText}>{option.icon}</Text>
+                    <Text
+                      style={[
+                        styles.dropdownMenuItemText,
+                        themeMode === option.value &&
+                          styles.dropdownMenuItemTextActive
+                      ]}
+                    >
+                      {option.label}
+                    </Text>
+                    {themeMode === option.value && (
+                      <Text style={styles.dropdownCheckmark}>✓</Text>
+                    )}
+                  </TouchableOpacity>
+                ))}
+              </Card>
+            )}
+          </Card>
         </View>
 
         {/* Language Section */}
@@ -322,12 +306,10 @@ export default function SettingsScreen() {
           <Text style={styles.sectionTitle}>
             {t("settings.sections.language.title")}
           </Text>
-          <View style={styles.card}>
-            <View style={[styles.infoRow, { borderBottomWidth: 0 }]}>
-              <Text style={styles.label}>
-                {t("settings.sections.language.current")}
-              </Text>
-            </View>
+          <Card>
+            <Text style={styles.label}>
+              {t("settings.sections.language.current")}
+            </Text>
             <View style={styles.optionsContainer}>
               <TouchableOpacity
                 style={[
@@ -344,7 +326,7 @@ export default function SettingsScreen() {
                       styles.optionTextActive
                   ]}
                 >
-                  {LANGUAGE_DISPLAY[LANGUAGE_CODE.ENGLISH]}
+                  🇬🇧 {LANGUAGE_DISPLAY[LANGUAGE_CODE.ENGLISH]}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -362,11 +344,11 @@ export default function SettingsScreen() {
                       styles.optionTextActive
                   ]}
                 >
-                  {LANGUAGE_DISPLAY[LANGUAGE_CODE.VIETNAMESE]}
+                  🇻🇳 {LANGUAGE_DISPLAY[LANGUAGE_CODE.VIETNAMESE]}
                 </Text>
               </TouchableOpacity>
             </View>
-          </View>
+          </Card>
         </View>
 
         {/* About Section */}
@@ -374,7 +356,7 @@ export default function SettingsScreen() {
           <Text style={styles.sectionTitle}>
             {t("settings.sections.about.title")}
           </Text>
-          <View style={styles.card}>
+          <Card>
             <View style={styles.infoRow}>
               <Text style={styles.label}>
                 {t("settings.sections.about.appName")}
@@ -387,7 +369,7 @@ export default function SettingsScreen() {
               </Text>
               <Text style={styles.value}>1.0.0</Text>
             </View>
-          </View>
+          </Card>
         </View>
 
         {/* Data Section */}
@@ -395,23 +377,11 @@ export default function SettingsScreen() {
           <Text style={styles.sectionTitle}>
             {t("settings.sections.data.title")}
           </Text>
-          <View style={styles.card}>
+          <Card>
             <Text style={styles.comingSoon}>
               {t("settings.sections.data.comingSoon")}
             </Text>
-          </View>
-        </View>
-
-        {/* Development Section */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>
-            {t("settings.sections.development.title")}
-          </Text>
-          <View style={styles.card}>
-            <Text style={styles.devDescription}>
-              {t("settings.sections.development.description")}
-            </Text>
-          </View>
+          </Card>
         </View>
       </ScrollView>
     </ScreenContainer>

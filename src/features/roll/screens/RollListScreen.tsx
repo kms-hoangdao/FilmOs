@@ -2,17 +2,17 @@ import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-    FlatList,
-    Image,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View
+  FlatList,
+  Image,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
 } from "react-native";
 import { ScreenContainer } from "../../../components/ScreenContainer";
 import { ROLL_LIST } from "../../../core/database/rollList";
-import { useTheme } from "../../../core/theme";
+import { FONT_SIZE, FONT_WEIGHT, SPACING, useTheme } from "../../../core/theme";
 
 interface FilmRoll {
   name: string;
@@ -200,27 +200,27 @@ const styles = StyleSheet.create({
     marginBottom: 4
   },
   subtitle: {
-    fontSize: 16,
-    fontWeight: "500"
+    fontSize: FONT_SIZE.LG,
+    fontWeight: FONT_WEIGHT.MEDIUM
   },
   searchContainer: {
-    marginBottom: 16
+    marginBottom: SPACING.LG
   },
   searchInput: {
     borderRadius: 10,
-    padding: 12,
-    fontSize: 16
+    padding: SPACING.MD,
+    fontSize: FONT_SIZE.LG
   },
   listContent: {
-    paddingBottom: 16
+    paddingBottom: SPACING.LG
   },
   rollCard: {
-    borderRadius: 16,
-    marginBottom: 12,
+    borderRadius: SPACING.LG,
+    marginBottom: SPACING.MD,
     overflow: "hidden",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
-    shadowRadius: 8,
+    shadowRadius: SPACING.SM,
     elevation: 4
   },
   filmImage: {
@@ -229,34 +229,34 @@ const styles = StyleSheet.create({
     backgroundColor: "#F2F2F7"
   },
   rollCardContent: {
-    padding: 16
+    padding: SPACING.LG
   },
   rollTitle: {
-    fontSize: 20,
-    fontWeight: "700",
-    marginBottom: 8
+    fontSize: FONT_SIZE.XL,
+    fontWeight: FONT_WEIGHT.BOLD,
+    marginBottom: SPACING.SM
   },
   rollDetails: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 12
+    marginBottom: SPACING.MD
   },
   rollDetailText: {
     fontSize: 15,
-    fontWeight: "500"
+    fontWeight: FONT_WEIGHT.MEDIUM
   },
   separator: {
-    fontSize: 14,
-    marginHorizontal: 8
+    fontSize: FONT_SIZE.MD,
+    marginHorizontal: SPACING.SM
   },
   typeContainer: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 12,
-    gap: 8
+    marginBottom: SPACING.MD,
+    gap: SPACING.SM
   },
   typeBadge: {
-    paddingHorizontal: 12,
+    paddingHorizontal: SPACING.MD,
     paddingVertical: 6,
     borderRadius: 6
   },
@@ -276,18 +276,18 @@ const styles = StyleSheet.create({
     backgroundColor: "#F2F2F7"
   },
   typeText: {
-    fontSize: 12,
-    fontWeight: "600",
+    fontSize: FONT_SIZE.SM,
+    fontWeight: FONT_WEIGHT.SEMIBOLD,
     color: "#000"
   },
   toneBadge: {
-    paddingHorizontal: 12,
+    paddingHorizontal: SPACING.MD,
     paddingVertical: 6,
     borderRadius: 6
   },
   toneText: {
-    fontSize: 12,
-    fontWeight: "500"
+    fontSize: FONT_SIZE.SM,
+    fontWeight: FONT_WEIGHT.MEDIUM
   },
   tagsContainer: {
     flexDirection: "row",
@@ -296,12 +296,12 @@ const styles = StyleSheet.create({
   },
   tag: {
     paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 4
+    paddingVertical: SPACING.XS,
+    borderRadius: SPACING.XS
   },
   tagText: {
     fontSize: 11,
-    fontWeight: "600",
+    fontWeight: FONT_WEIGHT.SEMIBOLD,
     color: "#FFF"
   }
 });

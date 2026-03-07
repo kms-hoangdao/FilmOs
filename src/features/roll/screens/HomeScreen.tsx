@@ -1,5 +1,6 @@
+import { useFocusEffect } from "@react-navigation/native";
 import { useRouter } from "expo-router";
-import React, { useEffect } from "react";
+import React, { useCallback, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import {
   FlatList,
@@ -10,7 +11,7 @@ import {
 } from "react-native";
 import { Button } from "../../../components/Button";
 import { ScreenContainer } from "../../../components/ScreenContainer";
-import { useTheme } from "../../../core/theme";
+import { FONT_SIZE, FONT_WEIGHT, SPACING, useTheme } from "../../../core/theme";
 import { RollItem } from "../components/RollItem";
 import { useRollStore } from "../roll.store";
 import type { Roll } from "../roll.types";
@@ -30,6 +31,13 @@ export default function HomeScreen() {
     fetchRolls();
   }, [fetchRolls]);
 
+  // Refresh rolls when screen comes into focus (e.g., after navigating back)
+  useFocusEffect(
+    useCallback(() => {
+      fetchRolls();
+    }, [fetchRolls])
+  );
+
   const handleRollPress = (roll: Roll) => {
     router.push({ pathname: "/roll/[id]", params: { id: roll.id } } as any);
   };
@@ -40,6 +48,11 @@ export default function HomeScreen() {
 
   const handleNavigateToSettings = () => {
     router.push("/settings" as any);
+  };
+
+  const handlePhotosImported = () => {
+    // Refresh the rolls list to update photo counts and previews
+    fetchRolls();
   };
 
   const renderEmptyState = () => (
@@ -55,7 +68,13 @@ export default function HomeScreen() {
   );
 
   const renderRollItem = ({ item }: { item: Roll }) => {
-    return <RollItem roll={item} onPress={handleRollPress} />;
+    return (
+      <RollItem
+        roll={item}
+        onPress={handleRollPress}
+        onPhotosImported={handlePhotosImported}
+      />
+    );
   };
 
   const renderHeader = () => (
@@ -140,14 +159,14 @@ const styles = StyleSheet.create({
     alignItems: "center"
   },
   loadingText: {
-    fontSize: 16
+    fontSize: FONT_SIZE.LG
   },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: 20,
-    paddingHorizontal: 16
+    paddingHorizontal: SPACING.LG
   },
   headerLeft: {
     flex: 1
@@ -155,7 +174,7 @@ const styles = StyleSheet.create({
   headerRight: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8
+    gap: SPACING.SM
   },
   settingsButton: {
     width: 40,
@@ -170,19 +189,19 @@ const styles = StyleSheet.create({
     elevation: 2
   },
   settingsIcon: {
-    fontSize: 20
+    fontSize: FONT_SIZE.XL
   },
   title: {
     fontSize: 32,
-    fontWeight: "700",
-    marginBottom: 4
+    fontWeight: FONT_WEIGHT.BOLD,
+    marginBottom: SPACING.XS
   },
   subtitle: {
-    fontSize: 16
+    fontSize: FONT_SIZE.LG
   },
   newButton: {
-    paddingVertical: 8,
-    paddingHorizontal: 16
+    paddingVertical: SPACING.SM,
+    paddingHorizontal: SPACING.LG
   },
   listContent: {
     paddingBottom: 20

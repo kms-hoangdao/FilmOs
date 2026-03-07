@@ -8,12 +8,16 @@ import {
   ViewProps
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useTheme } from "../core/theme";
+import { FONT_SIZE, FONT_WEIGHT, SPACING, useTheme } from "../core/theme";
 
 interface ScreenContainerProps extends ViewProps {
   children: React.ReactNode;
   showBackButton?: boolean;
   title?: string;
+  rightAction?: {
+    label: string;
+    onPress: () => void;
+  };
 }
 
 export const ScreenContainer: React.FC<ScreenContainerProps> = ({
@@ -21,6 +25,7 @@ export const ScreenContainer: React.FC<ScreenContainerProps> = ({
   style,
   showBackButton = false,
   title,
+  rightAction,
   ...props
 }) => {
   const { theme } = useTheme();
@@ -48,6 +53,21 @@ export const ScreenContainer: React.FC<ScreenContainerProps> = ({
               ← Back
             </Text>
           </TouchableOpacity>
+          {rightAction && (
+            <TouchableOpacity
+              onPress={rightAction.onPress}
+              style={styles.rightAction}
+            >
+              <Text
+                style={[
+                  styles.rightActionText,
+                  { color: theme.colors.primary }
+                ]}
+              >
+                {rightAction.label}
+              </Text>
+            </TouchableOpacity>
+          )}
         </View>
       )}
       {children}
@@ -62,20 +82,28 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    gap: 16
+    justifyContent: "space-between",
+    paddingHorizontal: SPACING.LG,
+    paddingVertical: SPACING.MD,
+    gap: SPACING.LG
   },
   backButton: {
-    paddingVertical: 4
+    paddingVertical: SPACING.XS
   },
   backButtonText: {
-    fontSize: 16,
-    fontWeight: "600"
+    fontSize: FONT_SIZE.LG,
+    fontWeight: FONT_WEIGHT.SEMIBOLD
   },
   title: {
     fontSize: 18,
-    fontWeight: "600",
+    fontWeight: FONT_WEIGHT.SEMIBOLD,
     flex: 1
+  },
+  rightAction: {
+    paddingVertical: SPACING.XS
+  },
+  rightActionText: {
+    fontSize: FONT_SIZE.LG,
+    fontWeight: FONT_WEIGHT.SEMIBOLD
   }
 });

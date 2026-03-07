@@ -1,4 +1,3 @@
-import * as ImagePicker from "expo-image-picker";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,8 +14,16 @@ import {
 } from "react-native";
 import { Button } from "../../../components/Button";
 import { ScreenContainer } from "../../../components/ScreenContainer";
-import { useTheme } from "../../../core/theme";
-import { isPhotoDuplicate } from "../roll.repository";
+import {
+  BORDER_RADIUS,
+  BORDER_WIDTH,
+  FONT_SIZE,
+  FONT_WEIGHT,
+  SPACING,
+  useTheme
+} from "../../../core/theme";
+import { formatDate } from "../../../utils/date";
+import { useImportPhotos } from "../hooks/useImportPhotos";
 import { useRollStore } from "../roll.store";
 
 const { width } = Dimensions.get("window");
@@ -32,6 +39,7 @@ export default function RollDetailScreen() {
   const router = useRouter();
   const { theme } = useTheme();
   const { t } = useTranslation();
+  const { importPhotos } = useImportPhotos();
 
   const {
     selectedRoll,
@@ -41,7 +49,6 @@ export default function RollDetailScreen() {
     removeRoll,
     photos,
     fetchPhotosByRoll,
-    addPhoto,
     removePhoto,
     clearPhotos
   } = useRollStore();
@@ -55,7 +62,7 @@ export default function RollDetailScreen() {
     return () => {
       clearPhotos();
     };
-  }, [id]);
+  }, [id, fetchRollById, fetchPhotosByRoll, clearPhotos]);
 
   const handleDeleteRoll = () => {
     Alert.alert(
@@ -79,82 +86,7 @@ export default function RollDetailScreen() {
 
   const handleImportPhoto = async () => {
     if (!id) return;
-
-    // Request permission to access media library
-    const permissionResult =
-      await ImagePicker.requestMediaLibraryPermissionsAsync();
-
-    if (!permissionResult.granted) {
-      Alert.alert(
-        t("rollDetail.alerts.permissionRequired.title"),
-        t("rollDetail.alerts.permissionRequired.message")
-      );
-      return;
-    }
-
-    // Launch image picker with multiple selection
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ["images"],
-      allowsMultipleSelection: true,
-      quality: 1
-    });
-
-    if (!result.canceled && result.assets && result.assets.length > 0) {
-      let importedCount = 0;
-      let duplicateCount = 0;
-      const addedInThisBatch = new Set<string>();
-
-      // Check each photo for duplicates before adding
-      for (const asset of result.assets) {
-        // Use assetId as the unique identifier (more reliable than URI)
-        const uniqueId = asset.assetId || asset.uri;
-
-        // Check if photo already exists in the database OR was just added in this batch
-        const isDuplicate =
-          isPhotoDuplicate(id, asset.uri, asset.assetId) ||
-          addedInThisBatch.has(uniqueId);
-
-        if (isDuplicate) {
-          duplicateCount++;
-        } else {
-          try {
-            addPhoto(id, asset.uri, asset.assetId);
-            addedInThisBatch.add(uniqueId);
-            importedCount++;
-          } catch (error) {
-            // Handle error silently or log it
-            console.error("Failed to add photo:", error);
-          }
-        }
-      }
-
-      // Show appropriate feedback
-      if (importedCount === 0 && duplicateCount > 0) {
-        Alert.alert(
-          t("rollDetail.alerts.noNewPhotos.title"),
-          t(
-            `rollDetail.alerts.noNewPhotos.message_${duplicateCount === 1 ? "one" : "other"}`,
-            { count: duplicateCount }
-          )
-        );
-      } else if (importedCount > 0 && duplicateCount > 0) {
-        Alert.alert(
-          t("rollDetail.alerts.importComplete.title"),
-          t("rollDetail.alerts.importComplete.message", {
-            imported: importedCount,
-            duplicates: duplicateCount
-          })
-        );
-      } else if (importedCount > 0) {
-        Alert.alert(
-          t("rollDetail.alerts.importSuccess.title"),
-          t(
-            `rollDetail.alerts.importSuccess.message_${importedCount === 1 ? "one" : "other"}`,
-            { count: importedCount }
-          )
-        );
-      }
-    }
+    await importPhotos(id);
   };
 
   const handleDeletePhoto = (photoId: string) => {
@@ -184,28 +116,12 @@ export default function RollDetailScreen() {
     );
   }
 
-  if (error) {
+  if (error || !selectedRoll) {
     return (
       <ScreenContainer>
         <View style={styles.centerContainer}>
           <Text style={[styles.errorText, { color: theme.colors.error }]}>
-            {error}
-          </Text>
-          <Button
-            title={t("rollDetail.goBack")}
-            onPress={() => router.back()}
-          />
-        </View>
-      </ScreenContainer>
-    );
-  }
-
-  if (!selectedRoll) {
-    return (
-      <ScreenContainer>
-        <View style={styles.centerContainer}>
-          <Text style={[styles.errorText, { color: theme.colors.error }]}>
-            {t("rollDetail.notFound")}
+            {error || t("rollDetail.notFound")}
           </Text>
           <Button
             title={t("rollDetail.goBack")}
@@ -248,6 +164,108 @@ export default function RollDetailScreen() {
           <Text style={[styles.rollName, { color: theme.colors.text }]}>
             {selectedRoll.name}
           </Text>
+
+          {/* Roll Properties */}
+          <View style={styles.propertiesContainer}>
+            {selectedRoll.location && (
+              <View style={styles.propertyRow}>
+                <Text
+                  style={[
+                    styles.propertyLabel,
+                    { color: theme.colors.textSecondary }
+                  ]}
+                >
+                  {t("rollDetail.location")}:
+                </Text>
+                <Text
+                  style={[styles.propertyValue, { color: theme.colors.text }]}
+                >
+                  {selectedRoll.location}
+                </Text>
+              </View>
+            )}
+            {selectedRoll.aperture && (
+              <View style={styles.propertyRow}>
+                <Text
+                  style={[
+                    styles.propertyLabel,
+                    { color: theme.colors.textSecondary }
+                  ]}
+                >
+                  {t("rollDetail.aperture")}:
+                </Text>
+                <Text
+                  style={[styles.propertyValue, { color: theme.colors.text }]}
+                >
+                  {selectedRoll.aperture}
+                </Text>
+              </View>
+            )}
+            {selectedRoll.shutterSpeed && (
+              <View style={styles.propertyRow}>
+                <Text
+                  style={[
+                    styles.propertyLabel,
+                    { color: theme.colors.textSecondary }
+                  ]}
+                >
+                  {t("rollDetail.shutterSpeed")}:
+                </Text>
+                <Text
+                  style={[styles.propertyValue, { color: theme.colors.text }]}
+                >
+                  {selectedRoll.shutterSpeed}
+                </Text>
+              </View>
+            )}
+            <View style={styles.propertyRow}>
+              <Text
+                style={[
+                  styles.propertyLabel,
+                  { color: theme.colors.textSecondary }
+                ]}
+              >
+                {t("rollDetail.photos")}:
+              </Text>
+              <Text
+                style={[styles.propertyValue, { color: theme.colors.text }]}
+              >
+                {photos.length}
+              </Text>
+            </View>
+            <View style={styles.propertyRow}>
+              <Text
+                style={[
+                  styles.propertyLabel,
+                  { color: theme.colors.textSecondary }
+                ]}
+              >
+                {t("rollDetail.created")}:
+              </Text>
+              <Text
+                style={[styles.propertyValue, { color: theme.colors.text }]}
+              >
+                {formatDate(selectedRoll.createdAt)}
+              </Text>
+            </View>
+            {selectedRoll.note && (
+              <View style={styles.propertyRow}>
+                <Text
+                  style={[
+                    styles.propertyLabel,
+                    { color: theme.colors.textSecondary }
+                  ]}
+                >
+                  {t("rollDetail.note")}:
+                </Text>
+                <Text
+                  style={[styles.propertyValue, { color: theme.colors.text }]}
+                >
+                  {selectedRoll.note}
+                </Text>
+              </View>
+            )}
+          </View>
 
           {/* Photos Grid - 3 columns */}
           {photos.length === 0 ? (
@@ -296,34 +314,52 @@ const styles = StyleSheet.create({
     flex: 1
   },
   container: {
-    padding: 16
+    padding: SPACING.LG
   },
   centerContainer: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    padding: 16
+    padding: SPACING.LG
   },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderBottomWidth: 1
+    paddingHorizontal: SPACING.LG,
+    paddingVertical: SPACING.MD,
+    borderBottomWidth: BORDER_WIDTH.DEFAULT
   },
   headerButton: {
-    padding: 8
+    padding: SPACING.SM
   },
   headerButtonText: {
-    fontSize: 16,
-    fontWeight: "600"
+    fontSize: FONT_SIZE.LG,
+    fontWeight: FONT_WEIGHT.SEMIBOLD
   },
   rollName: {
-    fontSize: 28,
-    fontWeight: "700",
-    marginBottom: 24,
-    marginTop: 8
+    fontSize: FONT_SIZE.XXL,
+    fontWeight: FONT_WEIGHT.BOLD,
+    marginBottom: SPACING.MD,
+    marginTop: SPACING.SM
+  },
+  propertiesContainer: {
+    marginBottom: SPACING.XL,
+    gap: SPACING.SM
+  },
+  propertyRow: {
+    flexDirection: "row",
+    alignItems: "flex-start"
+  },
+  propertyLabel: {
+    fontSize: FONT_SIZE.MD,
+    fontWeight: FONT_WEIGHT.SEMIBOLD,
+    marginRight: SPACING.SM,
+    minWidth: 70
+  },
+  propertyValue: {
+    fontSize: FONT_SIZE.MD,
+    flex: 1
   },
   photoGrid: {
     flexDirection: "row",
@@ -334,7 +370,7 @@ const styles = StyleSheet.create({
     width: PHOTO_SIZE,
     height: PHOTO_SIZE,
     position: "relative",
-    borderRadius: 8,
+    borderRadius: BORDER_RADIUS.SM,
     overflow: "hidden",
     backgroundColor: "#F2F2F7",
     marginBottom: COLUMN_GAP
@@ -347,29 +383,29 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: 6,
     right: 6,
-    width: 24,
-    height: 24,
-    borderRadius: 12,
+    width: SPACING.XL,
+    height: SPACING.XL,
+    borderRadius: SPACING.MD,
     backgroundColor: "rgba(255, 59, 48, 0.9)",
     alignItems: "center",
     justifyContent: "center"
   },
   photoDeleteText: {
     color: "#FFF",
-    fontSize: 14,
-    fontWeight: "700"
+    fontSize: FONT_SIZE.MD,
+    fontWeight: FONT_WEIGHT.BOLD
   },
   emptyContainer: {
-    borderRadius: 12,
+    borderRadius: BORDER_RADIUS.MD,
     padding: 32,
     alignItems: "center"
   },
   emptyText: {
-    fontSize: 16
+    fontSize: FONT_SIZE.LG
   },
   errorText: {
-    fontSize: 16,
-    marginBottom: 16,
+    fontSize: FONT_SIZE.LG,
+    marginBottom: SPACING.LG,
     textAlign: "center"
   }
 });

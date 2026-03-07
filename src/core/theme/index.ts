@@ -15,6 +15,16 @@ export { ThemeProvider, useTheme } from "./ThemeContext";
 export type { ThemeContextValue } from "./ThemeContext";
 
 export {
+    BORDER_RADIUS,
+    BORDER_WIDTH,
+    COLOR_SWATCH,
+    FONT_SIZE,
+    FONT_WEIGHT,
+    SHADOW,
+    SPACING
+} from "./constants";
+
+export {
     getDarkModeEnabled,
     getThemePreference,
     saveDarkModeEnabled,

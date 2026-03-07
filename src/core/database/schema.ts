@@ -11,7 +11,6 @@ export const SCHEMA = {
       id TEXT PRIMARY KEY,
       name TEXT,
       iso INTEGER,
-      total_exposures INTEGER,
       aperture TEXT,
       shutter_speed TEXT,
       location TEXT,
