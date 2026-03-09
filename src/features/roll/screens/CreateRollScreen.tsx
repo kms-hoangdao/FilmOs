@@ -13,7 +13,9 @@ import {
 import { Button } from "../../../components/Button";
 import { Card } from "../../../components/Card";
 import { DatePicker } from "../../../components/DatePicker";
+import { Dropdown } from "../../../components/Dropdown";
 import { Input } from "../../../components/Input";
+import { MapPicker } from "../../../components/MapPicker";
 import { ScreenContainer } from "../../../components/ScreenContainer";
 import {
   BORDER_RADIUS,
@@ -31,6 +33,54 @@ import type { CreateRollInput } from "../roll.types";
  * CreateRollScreen
  * Form to create a new film roll
  */
+const ISO_OPTIONS = [
+  { label: "25", value: 25 },
+  { label: "50", value: 50 },
+  { label: "64", value: 64 },
+  { label: "100", value: 100 },
+  { label: "125", value: 125 },
+  { label: "160", value: 160 },
+  { label: "200", value: 200 },
+  { label: "250", value: 250 },
+  { label: "320", value: 320 },
+  { label: "400", value: 400 },
+  { label: "500", value: 500 },
+  { label: "800", value: 800 },
+  { label: "1600", value: 1600 },
+  { label: "3200", value: 3200 }
+];
+
+const APERTURE_OPTIONS = [
+  { label: "f/1", value: 1 },
+  { label: "f/1.1", value: 1.1 },
+  { label: "f/1.2", value: 1.2 },
+  { label: "f/1.4", value: 1.4 },
+  { label: "f/1.6", value: 1.6 },
+  { label: "f/1.8", value: 1.8 },
+  { label: "f/2", value: 2 },
+  { label: "f/2.2", value: 2.2 },
+  { label: "f/2.5", value: 2.5 },
+  { label: "f/2.8", value: 2.8 },
+  { label: "f/3.2", value: 3.2 },
+  { label: "f/3.5", value: 3.5 },
+  { label: "f/4", value: 4 },
+  { label: "f/4.5", value: 4.5 },
+  { label: "f/5", value: 5 },
+  { label: "f/5.6", value: 5.6 },
+  { label: "f/6.3", value: 6.3 },
+  { label: "f/7.1", value: 7.1 },
+  { label: "f/8", value: 8 },
+  { label: "f/9", value: 9 },
+  { label: "f/10", value: 10 },
+  { label: "f/11", value: 11 },
+  { label: "f/13", value: 13 },
+  { label: "f/14", value: 14 },
+  { label: "f/16", value: 16 },
+  { label: "f/18", value: 18 },
+  { label: "f/20", value: 20 },
+  { label: "f/22", value: 22 }
+];
+
 export default function CreateRollScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
@@ -41,8 +91,8 @@ export default function CreateRollScreen() {
 
   const [formData, setFormData] = useState<CreateRollInput>({
     name: "",
-    iso: 0,
-    aperture: "",
+    iso: 400,
+    aperture: undefined,
     shutterSpeed: "",
     location: "",
     shottingTime: new Date().toISOString().split("T")[0],
@@ -73,10 +123,10 @@ export default function CreateRollScreen() {
       setFormData({
         name: (params.name as string) || "",
         iso: params.iso ? Number.parseInt(params.iso as string) : 400,
-        aperture: "",
+        aperture: undefined,
         shutterSpeed: "",
         location: "",
-        shottingTime: "",
+        shottingTime: new Date().toISOString().split("T")[0],
         note: ""
       });
     }
@@ -165,17 +215,16 @@ export default function CreateRollScreen() {
                     <Text style={styles.label}>
                       {t("createRoll.form.iso.label")}
                     </Text>
-                    <Input
+                    <Dropdown
                       placeholder={t("createRoll.form.iso.placeholder")}
-                      value={formData.iso.toString()}
-                      onChangeText={(text) => {
-                        const iso = Number.parseInt(text) || 0;
-                        setFormData({ ...formData, iso });
+                      value={formData.iso}
+                      onChange={(value) => {
+                        setFormData({ ...formData, iso: value as number });
                         if (errors.iso) {
                           setErrors({ ...errors, iso: undefined });
                         }
                       }}
-                      keyboardType="number-pad"
+                      options={ISO_OPTIONS}
                       error={errors.iso}
                       style={styles.compactInput}
                     />
@@ -188,12 +237,12 @@ export default function CreateRollScreen() {
                   <Text style={styles.label}>
                     {t("createRoll.form.aperture.label")}
                   </Text>
-                  <Input
-                    placeholder={t("createRoll.form.aperture.placeholder")}
-                    value={formData.aperture}
-                    onChangeText={(text) => {
-                      setFormData({ ...formData, aperture: text });
+                  <Dropdown
+                    value={formData.aperture ?? ""}
+                    onChange={(value) => {
+                      setFormData({ ...formData, aperture: value as number });
                     }}
+                    options={APERTURE_OPTIONS}
                     style={styles.compactInput}
                   />
                 </View>
@@ -225,14 +274,13 @@ export default function CreateRollScreen() {
                   />
                 </View>
 
-                <Input
+                <MapPicker
                   label={t("createRoll.form.location.label")}
                   placeholder={t("createRoll.form.location.placeholder")}
                   value={formData.location}
-                  onChangeText={(text) => {
-                    setFormData({ ...formData, location: text });
+                  onLocationSelect={(location) => {
+                    setFormData({ ...formData, location: location.address });
                   }}
-                  editable={!isLoadingLocation}
                 />
 
                 <Input

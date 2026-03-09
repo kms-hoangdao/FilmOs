@@ -197,7 +197,7 @@ export default function RollDetailScreen() {
                 <Text
                   style={[styles.propertyValue, { color: theme.colors.text }]}
                 >
-                  {selectedRoll.aperture}
+                  f/{selectedRoll.aperture}
                 </Text>
               </View>
             )}

@@ -47,6 +47,14 @@ export const DatePicker: React.FC<DatePickerProps> = ({
     value ? new Date(value) : new Date()
   );
 
+  // Set current date as default when component mounts with no value
+  useEffect(() => {
+    if (!value) {
+      const currentDate = new Date().toISOString().split("T")[0];
+      onChange(currentDate);
+    }
+  }, []);
+
   // Sync selectedDate with value prop
   useEffect(() => {
     if (value) {

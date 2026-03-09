@@ -180,6 +180,64 @@ export const runMigrations = () => {
       // Don't throw - this is non-critical for existing functionality
     }
 
+    // Migration: Convert aperture from TEXT to REAL
+    try {
+      const rollsTableInfo = db.getAllSync(`PRAGMA table_info(rolls)`);
+      const apertureColumn = (rollsTableInfo as any[]).find(
+        (col: any) => col.name === "aperture"
+      );
+
+      if (apertureColumn && apertureColumn.type === "TEXT") {
+        console.log("Converting aperture column from TEXT to REAL...");
+
+        // Create temp table with new schema
+        db.execSync(`
+          CREATE TABLE rolls_temp (
+            id TEXT PRIMARY KEY,
+            name TEXT,
+            iso INTEGER,
+            aperture REAL,
+            shutter_speed TEXT,
+            location TEXT,
+            date_loaded TEXT,
+            note TEXT,
+            created_at TEXT,
+            updated_at TEXT
+          );
+        `);
+
+        // Copy data, converting aperture from 'f/1.4' format to numeric 1.4
+        db.execSync(`
+          INSERT INTO rolls_temp (id, name, iso, aperture, shutter_speed, location, date_loaded, note, created_at, updated_at)
+          SELECT 
+            id, 
+            name, 
+            iso, 
+            CASE 
+              WHEN aperture IS NULL THEN NULL
+              WHEN aperture LIKE 'f/%' THEN CAST(REPLACE(aperture, 'f/', '') AS REAL)
+              ELSE CAST(aperture AS REAL)
+            END as aperture,
+            shutter_speed, 
+            location, 
+            date_loaded, 
+            note, 
+            created_at, 
+            updated_at
+          FROM rolls;
+        `);
+
+        // Drop old table and rename new table
+        db.execSync(`DROP TABLE rolls;`);
+        db.execSync(`ALTER TABLE rolls_temp RENAME TO rolls;`);
+
+        console.log("Successfully converted aperture column to REAL");
+      }
+    } catch (error) {
+      console.error("Error converting aperture column:", error);
+      // Don't throw - this is non-critical for existing functionality
+    }
+
     console.log("Database migrations completed successfully");
   } catch (error) {
     console.error("Error running migrations:", error);

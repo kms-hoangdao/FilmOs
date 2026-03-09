@@ -15,7 +15,7 @@ export interface Roll {
   id: string;
   name: string;
   iso: number;
-  aperture: string | null;
+  aperture: number | null;
   shutterSpeed: string | null;
   location: string | null;
   shottingTime: string | null;
@@ -31,7 +31,7 @@ export interface Roll {
 export interface CreateRollInput {
   name: string;
   iso: number;
-  aperture?: string;
+  aperture?: number;
   shutterSpeed?: string;
   location?: string;
   shottingTime?: string;
@@ -44,7 +44,7 @@ export interface CreateRollInput {
 export interface UpdateRollInput {
   name?: string;
   iso?: number;
-  aperture?: string;
+  aperture?: number;
   shutterSpeed?: string;
   location?: string;
   shottingTime?: string;
